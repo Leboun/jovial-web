@@ -259,6 +259,7 @@ export default function AssociationsPage() {
               Un tarif pensé pour les assos
             </h2>
             <p className="text-gray-600">Commence gratuitement, passe à une offre supérieure quand tu veux.</p>
+            <p className="text-[#2F7D73] font-bold mt-2">Asso Active et Rayonnement offertes jusqu&apos;au 30 juin 2027 : rien n&apos;est débité avant le 1er juillet.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
@@ -331,7 +332,7 @@ export default function AssociationsPage() {
             {[
               {
                 q: "C'est vraiment gratuit ?",
-                a: "Oui. L'offre Asso Découverte est gratuite et sans limite de durée : ta fiche dans l'annuaire, ta visibilité auprès des habitants et ton premier événement de l'année, sans rien payer. Tu passes à Asso Active (90 € HT/an) ou Rayonnement (190 € HT/an) seulement si tu veux l'épingle sur la carte, plus d'événements et le Club Jovial.",
+                a: "Oui. L'offre Asso Découverte est gratuite et sans limite de durée : ta fiche dans l'annuaire, ta visibilité auprès des habitants et ton premier événement de l'année, sans rien payer. Tu passes à Asso Active (90 € HT/an) ou Rayonnement (190 € HT/an) seulement si tu veux l'épingle sur la carte, plus d'événements et le Club Jovial. Et jusqu'au 30 juin 2027, ces deux offres sont gratuites : tu indiques ton moyen de paiement, mais rien n'est débité avant le 1er juillet, et tu peux résilier avant sans rien payer.",
               },
               {
                 q: "Quels types d'associations peuvent s'inscrire ?",

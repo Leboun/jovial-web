@@ -370,7 +370,7 @@ export default function EtablissementsPage() {
             Ils cherchent quoi faire. <span className="text-[#8FD9CF]">Fais-toi trouver.</span>
           </p>
           <p className="text-white/70 text-lg mb-8">
-            Rejoins Jovial et sois visible dès aujourd&apos;hui — offert jusqu&apos;au 17 janvier 2027 si tu t&apos;inscris avant le 15 janvier (14 jours d&apos;essai gratuit après cette date).
+            Rejoins Jovial et sois visible dès aujourd&apos;hui — gratuit jusqu&apos;au 30 juin 2027, sans engagement : rien n&apos;est débité avant le 1er juillet.
           </p>
           <a
             href="https://pro.getjovial.fr/establishment/offers"
@@ -485,11 +485,11 @@ export default function EtablissementsPage() {
               },
               {
                 q: "Puis-je essayer gratuitement ?",
-                a: "Oui. Pour toute inscription avant le 15 janvier 2027, Jovial Pro est offert jusqu'au 17 janvier 2027 inclus ; ensuite, chaque nouvel établissement a 14 jours d'essai gratuit. Rien n'est débité avant la fin de la période gratuite : tu configures ta fiche, tu publies tes premiers événements, tu testes tout, et tu annules quand tu veux."
+                a: "Oui. Pour toute inscription avant le 28 juin 2027, Jovial Pro est offert jusqu'au 30 juin 2027 inclus ; ensuite, chaque nouvel établissement a 14 jours d'essai gratuit. Tu indiques ton moyen de paiement à l'inscription, mais rien n'est débité avant la fin de la période gratuite : tu configures ta fiche, tu publies tes événements, tu testes tout, tu peux changer d'offre librement, et tu annules quand tu veux."
               },
               {
                 q: "C'est quoi l'offre « établissement fondateur » ?",
-                a: "Les 100 premiers établissements qui choisissent une offre annuelle d'ici le 31 mars 2027 ont une remise sur leur 1re année : -30 % pour les 30 premiers, -20 % du 31e au 100e. Rien à saisir : la remise s'applique automatiquement à ton 1er paiement annuel, et ton numéro de fondateur s'affiche dans Jovial Pro."
+                a: "Les 100 premiers établissements qui choisissent une offre annuelle d'ici le 30 juin 2027 ont une remise sur leur 1re année : -30 % pour les 30 premiers, -20 % du 31e au 100e. Rien à saisir : la remise s'applique automatiquement à ton 1er paiement annuel, et ton numéro de fondateur s'affiche dans Jovial Pro."
               },
               {
                 q: "Quelle est la différence entre les 3 offres ?",

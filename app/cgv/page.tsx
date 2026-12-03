@@ -9,7 +9,7 @@ export default function CgvPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pt-28 pb-20 text-[#242D41]">
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales de vente</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 27 novembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 3 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet et vendeur</h2>
@@ -58,14 +58,14 @@ export default function CgvPage() {
                 <td className="py-2 pr-4">Professionnels</td>
                 <td className="py-2">
                   290 € / 490 € / 790 € HT par an, ou 29,99 € / 49,99 € / 79,99 € HT par mois. Offert
-                  jusqu&apos;au 17 janvier 2027 inclus pour toute souscription avant le 15 janvier 2027 ; pour
+                  jusqu&apos;au 30 juin 2027 inclus pour toute souscription avant le 28 juin 2027 ; pour
                   les souscriptions suivantes, 14 jours d&apos;essai gratuit
                 </td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Association — Découverte / Active / Rayonnement</td>
                 <td className="py-2 pr-4">Associations</td>
-                <td className="py-2">0 € / 90 € HT / 190 € HT par an (sans période d&apos;essai)</td>
+                <td className="py-2">0 € / 90 € HT / 190 € HT par an. Active et Rayonnement offertes jusqu&apos;au 30 juin 2027 inclus pour toute souscription avant le 28 juin 2027 ; ensuite, sans période d&apos;essai</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Mises en avant à l&apos;unité</td>
@@ -102,14 +102,18 @@ export default function CgvPage() {
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Période gratuite.</strong> Elle est réservée à la première souscription d&apos;un
-          établissement : un établissement déjà abonné par le passé paie dès la nouvelle souscription.
-          Aucun montant n&apos;est prélevé avant la fin de la période gratuite, et l&apos;abonnement peut
-          être résilié avant cette date sans frais.
+          établissement ou d&apos;une association : un client déjà abonné par le passé paie dès la
+          nouvelle souscription. Le moyen de paiement est enregistré à la souscription, mais aucun
+          montant n&apos;est prélevé avant la fin de la période gratuite ; l&apos;abonnement se poursuit
+          automatiquement à son issue et peut être résilié avant cette date sans frais. Pendant la
+          période gratuite, le client peut changer d&apos;offre ou de formule (mensuelle ou annuelle)
+          librement, sans frais : le premier prélèvement se fait au tarif de l&apos;offre choisie à la fin
+          de la période gratuite.
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Offre « établissement fondateur ».</strong> Les 100 premiers établissements qui
-          souscrivent une offre annuelle (ou y passent depuis la formule mensuelle) au plus tard le 31
-          mars 2027 bénéficient d&apos;une remise sur
+          souscrivent une offre annuelle (ou y passent depuis la formule mensuelle) au plus tard le 30
+          juin 2027 bénéficient d&apos;une remise sur
           leur première année d&apos;abonnement annuel : 30 % pour les 30 premiers, 20 % du 31e au 100e. Le
           rang est attribué dans l&apos;ordre des souscriptions et la remise s&apos;applique
           automatiquement au premier paiement annuel, sans code à saisir. Elle ne concerne ni les
@@ -201,8 +205,9 @@ export default function CgvPage() {
           elle prend effet à la fin de la période déjà payée (mois ou année), sans remboursement de la
           période entamée. Le passage à une offre supérieure, ou de la formule mensuelle à la formule
           annuelle, est possible à tout moment et facturé au prorata. Le passage à une offre inférieure,
-          ou de l&apos;annuel au mensuel, n&apos;est pas possible en cours de période : il se fait en
-          résiliant, puis en souscrivant la nouvelle offre à l&apos;échéance.
+          ou de l&apos;annuel au mensuel, n&apos;est pas possible en cours de période payée : il se fait
+          en résiliant, puis en souscrivant la nouvelle offre à l&apos;échéance. Pendant la période
+          gratuite, en revanche, tout changement d&apos;offre ou de formule est libre et sans frais.
         </p>
         <p className="text-gray-700 leading-relaxed">
           Le client peut résilier depuis son espace (ou son compte App Store / Google Play pour Jovial+)
