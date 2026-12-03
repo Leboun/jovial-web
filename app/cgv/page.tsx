@@ -210,6 +210,21 @@ export default function CgvPage() {
           gratuite, en revanche, tout changement d&apos;offre ou de formule est libre et sans frais.
         </p>
         <p className="text-gray-700 leading-relaxed">
+          <strong>Fin d&apos;abonnement d&apos;un établissement.</strong> Dès la résiliation (ou
+          l&apos;arrêt pour défaut de paiement), l&apos;établissement ne peut plus programmer ni vendre
+          d&apos;événement, de billet, de réservation ou de bon plan au-delà d&apos;une date fixée à la fin de
+          l&apos;abonnement augmentée de 7 jours ; il en est informé par e-mail, avec la liste de ce qui
+          est déjà vendu au-delà de cette date. Pendant ces 7 jours, sa fiche reste visible avec un
+          message informant les utilisateurs de son départ, ce qui est déjà vendu reste valable, mais
+          aucune nouvelle vente n&apos;est possible. À l&apos;issue de ces 7 jours, la fiche n&apos;apparaît
+          plus sur la Plateforme ; les événements, réservations et bons plans prévus après cette date
+          sont annulés et les acheteurs remboursés intégralement. Ces remboursements sont à la charge de
+          l&apos;établissement, qui a vendu au-delà de la durée de son abonnement : <strong>la commission
+          de Jovial reste alors acquise</strong> et n&apos;est pas remboursée. Une association dont
+          l&apos;offre payante prend fin repasse sur l&apos;offre gratuite Découverte et reste sur la
+          Plateforme.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
           Le client peut résilier depuis son espace (ou son compte App Store / Google Play pour Jovial+)
           ou en écrivant à hello@getjovial.fr. Pour les abonnements de consommateurs souscrits en ligne, un
           moyen de résiliation simple et accessible est mis à disposition, conformément à la
@@ -231,7 +246,8 @@ export default function CgvPage() {
         <p className="text-gray-700 leading-relaxed">
           <strong>Frais en cas de remboursement.</strong> Lorsqu&apos;un billet, une place ou une
           réservation est remboursé, l&apos;acheteur récupère la totalité du montant payé et Jovial
-          rembourse sa commission à l&apos;organisateur. En revanche, les frais de traitement du paiement
+          rembourse sa commission à l&apos;organisateur (sauf départ d&apos;un établissement en fin
+          d&apos;abonnement, voir l&apos;article 7, où elle reste acquise). En revanche, les frais de traitement du paiement
           prélevés par Stripe lors de l&apos;achat (à titre indicatif, environ 1,5 % + 0,25 € par paiement
           pour une carte européenne standard) ne sont pas restitués par Stripe et restent à la charge de
           l&apos;organisateur. Exemple : pour un billet de 1 € remboursé, l&apos;organisateur supporte
