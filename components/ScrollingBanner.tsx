@@ -19,7 +19,7 @@ const EVENEMENTS = [
   "Comedy club",
   "Scène ouverte",
   "Loto",
-  "Atelier",
+  "Afterwork",
   "Jam session",
   "Expo",
   "DJ set",
