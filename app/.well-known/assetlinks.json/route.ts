@@ -1,5 +1,5 @@
 // Digital Asset Links Android — sert /.well-known/assetlinks.json
-// Permet aux App Links Android : un lien https://www.getjovial.fr/u/... (ou /join/...)
+// Permet aux App Links Android : un lien https://www.getjovial.fr/u/..., /join/, /e/, /l/, /v/, /c/, /o/
 // ouvre directement l'app Jovial (intentFilters autoVerify dans app.json).
 // Empreinte = certificat de la clé de signature d'application (Play Console →
 // Signature d'application), inchangée par le transfert vers le compte « Jovial app ».

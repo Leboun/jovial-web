@@ -27,7 +27,7 @@ export default function MerciPage() {
         <p className="text-white/80 text-lg leading-relaxed mb-8">
           Ta demande est bien arrivée. {DEMO_BOOKING_URL
             ? (asso ? "Choisis maintenant un créneau : en 30 minutes, on te montre comment Jovial peut faire venir du monde à tes événements." : "Choisis maintenant un créneau : en 30 minutes, on te montre comment Jovial peut remplir ton lieu.")
-            : (asso ? "On te recontacte sous 24 h (jours ouvrés) pour te montrer Jovial en 30 minutes." : "On te recontacte sous 24 h (jours ouvrés) pour te montrer Jovial Pro en 30 minutes.")}
+            : (asso ? "On te recontacte rapidement pour te montrer Jovial en 30 minutes." : "On te recontacte rapidement pour te montrer Jovial Pro en 30 minutes.")}
         </p>
         {DEMO_BOOKING_URL ? (
           <a

@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   },
 };
 
+// Audit 04/12/2026 : « Choisir X » ouvre directement l'inscription avec l'offre déjà choisie
+// (avant : retour sur la grille des offres, il fallait la choisir une 2e fois).
+function offerSignupHref(offer: "visibilite" | "rayonnement" | "pro") {
+  const next = `/establishment/subscription/${offer}?interval=year`;
+  return `https://pro.getjovial.fr/establishment/signup?offer=${offer}&interval=year&next=${encodeURIComponent(next)}`;
+}
+
 const plans = [
   {
     name: "Offre Visibilité",
@@ -48,7 +55,7 @@ const plans = [
       "Kit de communication inclus",
     ],
     cta: "Choisir Visibilité",
-    ctaHref: "https://pro.getjovial.fr/establishment/offers",
+    ctaHref: offerSignupHref("visibilite"),
     ctaStyle: "border border-[#2B4E93] text-[#2B4E93] hover:bg-[#2B4E93] hover:text-white",
   },
   {
@@ -73,7 +80,7 @@ const plans = [
       "Kit de communication inclus",
     ],
     cta: "Choisir Rayonnement",
-    ctaHref: "https://pro.getjovial.fr/establishment/offers",
+    ctaHref: offerSignupHref("rayonnement"),
     ctaStyle: "bg-[#2B4E93] text-white hover:bg-[#1e3a70]",
   },
   {
@@ -98,7 +105,7 @@ const plans = [
       "Statistiques détaillées en temps réel : vues, favoris, réservations, billets et taux de conversion",
     ],
     cta: "Choisir Pro",
-    ctaHref: "https://pro.getjovial.fr/establishment/offers",
+    ctaHref: offerSignupHref("pro"),
     ctaStyle: "btn-orange",
   },
 ];
@@ -225,7 +232,7 @@ export default function EtablissementsPage() {
 
           <EligibilityCheck />
           <p className="text-gray-400 text-sm mt-5">
-            Toujours un doute ? <a href="#contact" className="text-[#2B4E93] font-semibold hover:underline">Écris-nous</a>, on te répond en 2 min.
+            Toujours un doute ? <a href="#contact" className="text-[#2B4E93] font-semibold hover:underline">Écris-nous</a>, on te répond rapidement.
           </p>
         </div>
       </section>
@@ -266,7 +273,7 @@ export default function EtablissementsPage() {
             <FlipCard
               icon="📅"
               title="Publie et anime tes événements"
-              desc="Concerts, tournois, ateliers, happenings… Rappels automatiques J-1 et H-1 envoyés à tes participants pour que personne n'oublie."
+              desc="Concerts, tournois, ateliers, lotos… Rappels automatiques J-1 et H-1 envoyés à tes participants pour que personne n'oublie."
               accent="#2B4E93"
               footer="Illimités avec Rayonnement et Pro — 4/an avec Visibilité"
             />
@@ -279,7 +286,7 @@ export default function EtablissementsPage() {
             <FlipCard
               icon="🤝"
               title="On t'accompagne de A à Z"
-              desc="Notre équipe configure ta fiche avec toi, te fournit un kit de communication clé en main et reste disponible pour t'aider à performer sur Jovial."
+              desc="Notre équipe configure ta fiche avec toi, te fournit un kit de communication clé en main et reste disponible pour t'aider à tirer le meilleur de Jovial."
               accent="#2B4E93"
             />
           </div>
@@ -516,7 +523,7 @@ export default function EtablissementsPage() {
               },
               {
                 q: "Comment inscrire mon établissement ?",
-                a: "Clique sur « Inscrire mon établissement », crée ton compte sur Jovial Pro et configure ta fiche en quelques étapes. Notre équipe la valide sous 24h."
+                a: "Clique sur « Inscrire mon établissement », crée ton compte sur Jovial Pro et configure ta fiche en quelques étapes. Elle apparaît sur la carte dès que tu as créé ton avantage membres."
               },
               {
                 q: "Comment fonctionne le Kit de communication ?",

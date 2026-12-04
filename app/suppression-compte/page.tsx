@@ -27,6 +27,16 @@ export default function SuppressionComptePage() {
       </section>
 
       <section className="space-y-3 mb-8">
+        <h2 className="text-xl font-bold">Vous avez un espace Jovial Pro (établissement ou association) ?</h2>
+        <ol className="list-decimal pl-5 text-gray-700 leading-relaxed space-y-1">
+          <li>Résiliez d&apos;abord votre offre depuis <strong>Jovial Pro</strong> → <strong>Mon offre</strong> (sur pro.getjovial.fr).</li>
+          <li>Les billets déjà vendus pour vos événements à venir restent valables ou doivent être remboursés aux acheteurs.</li>
+          <li>Pour fermer ensuite votre espace Pro et retirer votre fiche, écrivez-nous à{" "}
+            <a className="text-[#2B4E93] underline" href="mailto:hello@getjovial.fr">hello@getjovial.fr</a>.</li>
+        </ol>
+      </section>
+
+      <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Par e-mail</h2>
         <p className="text-gray-700 leading-relaxed">
           Si vous n&apos;avez plus accès à l&apos;application, écrivez à{" "}

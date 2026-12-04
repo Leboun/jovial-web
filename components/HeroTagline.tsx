@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const ENDINGS = ["ici.", "avec Jovial."];
+const ENDINGS = ["ici.", "sur Jovial."];
 
 export default function HeroTagline() {
   const [index, setIndex] = useState(0);
@@ -16,7 +16,8 @@ export default function HeroTagline() {
 
   return (
     <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-white text-center">
-      Les meilleurs moments commencent{" "}
+      {/* Audit 04/12/2026 : le titre dit ce qu'est Jovial (avant : « Les meilleurs moments commencent… »). */}
+      Les sorties près de chez toi, c&apos;est{" "}
       {/* Les deux fins restent dans le DOM (SEO stable) — on n'anime que l'opacité, empilées dans une même cellule grid. */}
       <span className="grid">
         {ENDINGS.map((ending, i) => (

@@ -11,7 +11,9 @@ const AASA = {
     details: [
       {
         appID: "2PKZL7DXX9.fr.getjovial.app",
-        paths: ["/u/*", "/join/*"],
+        // Audit 04/12/2026 : + événements, lieux, QR lieu, clubs et sorties (traduits dans l'appli
+        // par app/+native-intent.tsx). Team ID à revérifier après la migration Apple vers Jovial SASU.
+        paths: ["/u/*", "/join/*", "/e/*", "/l/*", "/v/*", "/c/*", "/o/*"],
       },
     ],
   },
