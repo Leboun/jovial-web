@@ -118,7 +118,9 @@ export const organizationJsonLd = {
 export async function sitemapEntries(): Promise<{ venues: { id: number; updated_at: string | null }[]; events: { id: number; updated_at: string | null }[] }> {
   const today = new Date().toISOString().slice(0, 10);
   const [venues, events] = await Promise.all([
-    publicSelect<{ id: number; updated_at: string | null }>("venues", "select=id,updated_at&order=id"),
+    // Audit 04/12/2026 : seulement les fiches actives (plus de fiches de test retirées/suspendues),
+    // et pas Le Break (64, compte de démonstration).
+    publicSelect<{ id: number; updated_at: string | null }>("venues", "select=id,updated_at&moderation_status=eq.active&is_active=eq.true&id=neq.64&order=id"),
     publicSelect<{ id: number; updated_at: string | null }>("events", `select=id,updated_at&is_published=eq.true&starts_at=gte.${today}&order=starts_at`),
   ]);
   return { venues: venues ?? [], events: events ?? [] };
