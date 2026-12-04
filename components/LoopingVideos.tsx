@@ -6,12 +6,15 @@ const FADE = 800;
 
 const VIDEOS = [
   { src: "/hero-video.mp4",  position: "center 60%", brightness: 1    },
+  // 04/12/2026 : Ma Target (Lorient), les 8 premières secondes coupées à la demande d'Esteban.
+  { src: "/ma-target-lorient.mp4", position: "center 45%", brightness: 0.8 },
   { src: "/FinaleLDC.mp4",   position: "center 70%", brightness: 0.55 },
   { src: "/IMG_3685.mp4",    position: "center 80%", brightness: 1    },
 ];
 
 export default function LoopingVideos({ style }: { style?: React.CSSProperties }) {
   const refs = [
+    useRef<HTMLVideoElement>(null),
     useRef<HTMLVideoElement>(null),
     useRef<HTMLVideoElement>(null),
     useRef<HTMLVideoElement>(null),
