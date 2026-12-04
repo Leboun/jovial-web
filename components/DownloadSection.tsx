@@ -1,31 +1,7 @@
-"use client";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/appLinks";
 
-import { useState } from "react";
-import { APP_STORE_URL, PLAY_STORE_URL, ANDROID_AVAILABLE } from "@/lib/appLinks";
-
-// Même formulaire Formspree que le contact (champ "source" pour distinguer la waitlist)
-const FORMSPREE_ID = "xpqnjezp";
-
+// Audit 04/12/2026 : liste d'attente Android (Formspree) retirée — l'appli est sur Google Play.
 export default function DownloadSection() {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-
-  async function handleWaitlist(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStatus("sending");
-    const data = new FormData(e.currentTarget);
-
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      setStatus(res.ok ? "success" : "error");
-    } catch {
-      setStatus("error");
-    }
-  }
-
   return (
     <div className="w-full flex flex-col items-center gap-3">
       <div className="flex flex-row flex-wrap justify-center gap-3 sm:gap-4 items-center">
@@ -37,41 +13,6 @@ export default function DownloadSection() {
         </StoreButton>
       </div>
 
-      {/* Waitlist Android tant que l'app n'est pas sur Google Play */}
-      {!ANDROID_AVAILABLE && (
-        status === "success" ? (
-          <p className="text-sm font-semibold text-[#5CB6AC] mt-1">
-            C&apos;est noté ! On te prévient dès que l&apos;app est sur Google Play 🎉
-          </p>
-        ) : (
-          <>
-            <form onSubmit={handleWaitlist} className="flex w-full max-w-sm items-center gap-2 mt-1">
-              <input type="hidden" name="source" value="waitlist-android" />
-              <input type="hidden" name="_subject" value="Waitlist Android Jovial" />
-              <input
-                name="email"
-                type="email"
-                required
-                placeholder="ton@email.fr"
-                aria-label="Ton email pour être prévenu de la sortie sur Android"
-                className="flex-1 min-w-0 bg-white/10 border border-white/25 rounded-full px-4 py-3 text-base text-white placeholder-white/60 focus:outline-none focus:border-white/60 transition-colors"
-              />
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="btn-orange text-sm font-bold px-5 py-3.5 rounded-full whitespace-nowrap transition-colors disabled:opacity-60"
-              >
-                {status === "sending" ? "Envoi…" : "Préviens-moi"}
-              </button>
-            </form>
-            {status === "error" ? (
-              <p className="text-xs text-red-300">Oups, ça n&apos;a pas marché. Réessaie ou écris-nous à hello@getjovial.fr</p>
-            ) : (
-              <p className="text-xs opacity-60">Sur Android ? L&apos;app arrive très vite sur Google Play — laisse ton email pour être prévenu·e 🚀</p>
-            )}
-          </>
-        )
-      )}
     </div>
   );
 }

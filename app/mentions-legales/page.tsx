@@ -32,7 +32,7 @@ export default function MentionsLegalesPage() {
         <ul className="list-disc pl-5 text-gray-700 leading-relaxed space-y-1">
           <li>
             <strong>Site web :</strong> Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723,
-            États-Unis — contact : privacy@vercel.com —{" "}
+            États-Unis — téléphone : +1 559 288 7060 — contact : privacy@vercel.com —{" "}
             <a className="text-[#2B4E93] underline" href="https://vercel.com" target="_blank" rel="noreferrer">vercel.com</a>.
           </li>
           <li>

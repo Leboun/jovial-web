@@ -260,6 +260,7 @@ export default function AssociationsPage() {
             </h2>
             <p className="text-gray-600">Commence gratuitement, passe à une offre supérieure quand tu veux.</p>
             <p className="text-[#2F7D73] font-bold mt-2">Asso Active et Rayonnement offertes jusqu&apos;au 30 juin 2027 : rien n&apos;est débité avant le 1er juillet.</p>
+            <p className="text-gray-600 text-sm mt-2">Billets payants : 5 % TTC de commission par billet vendu, prélevée automatiquement. Billets gratuits : 0 €.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">

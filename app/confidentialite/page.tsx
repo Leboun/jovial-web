@@ -9,7 +9,7 @@ export default function ConfidentialitePage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pt-28 pb-20 text-[#242D41]">
       <h1 className="text-3xl md:text-4xl font-black mb-2">Politique de confidentialité</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 21 novembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 4 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Qui est responsable de vos données</h2>
@@ -97,6 +97,10 @@ export default function ConfidentialitePage() {
                 <td className="py-2 pr-4"><strong>Données techniques</strong></td>
                 <td className="py-2">Adresse IP, type d&apos;appareil, système d&apos;exploitation, version de l&apos;application, identifiant de notification push, journaux techniques.</td>
               </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4"><strong>Demandes des professionnels</strong></td>
+                <td className="py-2">Via le formulaire « Tu gères un lieu ? » ou « Inscrire mon association » du site : prénom, nom du lieu ou de l&apos;association, ville, type de lieu, e-mail, téléphone et message (facultatifs). Si vous réservez une démo : nom, e-mail et créneau choisi.</td>
+              </tr>
               <tr>
                 <td className="py-2 pr-4"><strong>Données d&apos;utilisation</strong></td>
                 <td className="py-2">Pages consultées, recherches, interactions et événements techniques.</td>
@@ -153,6 +157,10 @@ export default function ConfidentialitePage() {
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Sécurité, prévention de la fraude et modération</td>
                 <td className="py-2">Intérêt légitime (art. 6.1.f) et obligations applicables (DSA)</td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4">Réponse aux demandes des professionnels (formulaire du site, démo) et e-mails de suivi pour leur présenter Jovial Pro, avec un lien de désinscription dans chaque e-mail</td>
+                <td className="py-2">Consentement (art. 6.1.a), donné en cochant la case du formulaire</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Réponse aux demandes de support</td>
@@ -232,6 +240,16 @@ export default function ConfidentialitePage() {
                 <td className="py-2">Irlande / US — <a className="text-[#2B4E93] underline" href="https://stripe.com/privacy" target="_blank" rel="noreferrer">politique</a></td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4"><strong>Resend</strong></td>
+                <td className="py-2 pr-4">Envoi des e-mails (codes de connexion, confirmations, réponses et suivi des demandes des professionnels)</td>
+                <td className="py-2">États-Unis — <a className="text-[#2B4E93] underline" href="https://resend.com/legal/privacy-policy" target="_blank" rel="noreferrer">politique</a></td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4"><strong>Cal.com</strong></td>
+                <td className="py-2 pr-4">Prise de rendez-vous pour une démo de Jovial Pro</td>
+                <td className="py-2">États-Unis — <a className="text-[#2B4E93] underline" href="https://cal.com/privacy" target="_blank" rel="noreferrer">politique</a></td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4"><strong>RevenueCat</strong></td>
                 <td className="py-2 pr-4">Gestion des abonnements in-app (Jovial+)</td>
                 <td className="py-2">États-Unis — <a className="text-[#2B4E93] underline" href="https://www.revenuecat.com/privacy" target="_blank" rel="noreferrer">politique</a></td>
@@ -250,7 +268,7 @@ export default function ConfidentialitePage() {
         <h2 className="text-xl font-bold">Article 6 — Transferts hors de l&apos;Union européenne</h2>
         <p className="text-gray-700 leading-relaxed">
           Jovial privilégie l&apos;hébergement des données dans l&apos;Union européenne. Certains
-          prestataires (Vercel, Expo, Apple, Google, Stripe, RevenueCat) sont établis aux États-Unis.
+          prestataires (Vercel, Expo, Apple, Google, Stripe, RevenueCat, Resend, Cal.com) sont établis aux États-Unis.
           Ces transferts sont encadrés par des garanties appropriées : le cadre de protection des
           données UE–États-Unis (EU-US Data Privacy Framework) pour les prestataires certifiés
           (notamment Google, Apple, Stripe et Vercel) et/ou les clauses contractuelles types de la
@@ -289,6 +307,10 @@ export default function ConfidentialitePage() {
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Réservations et transactions</td>
                 <td className="py-2">Durée nécessaire à la gestion, à la preuve et aux obligations légales.</td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4">Demandes des professionnels (prospects)</td>
+                <td className="py-2">3 ans à compter du dernier échange ; les e-mails de suivi s&apos;arrêtent dès la désinscription.</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Pièces comptables et factures</td>

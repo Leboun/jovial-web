@@ -19,6 +19,12 @@ const VENUE_TYPES: [string, string][] = [
   ["bowling", "Bowling"],
   ["karaoke", "Karaoké"],
   ["laser", "Laser game / paintball"],
+  ["cafe_jeux", "Café jeux de société"],
+  ["atelier", "Atelier créatif (céramique, DIY, cuisine…)"],
+  ["librairie", "Librairie / café-librairie"],
+  ["plein_air", "Guinguette / lieu en plein air"],
+  ["tiers_lieu", "Tiers-lieu / café associatif"],
+  ["repair_cafe", "Repair café"],
   ["restaurant", "Restaurant"],
   ["culture", "Salle de concert / culture"],
   ["sport", "Club ou salle de sport"],
@@ -61,9 +67,10 @@ export default function ProspectForm({ variant = "venue" }: { variant?: "venue" 
         body: JSON.stringify(payload),
       });
       if (res.ok) {
-        const first = encodeURIComponent(payload.firstName.trim().split(/\s+/)[0] ?? "");
+        // Audit 04/12/2026 : le prénom ne passe plus dans l'URL (historique, journaux) : il est
+        // gardé le temps de l'onglet pour dire « Merci Prénom ! ».
+        try { sessionStorage.setItem("jovial_lead_first", payload.firstName.trim().split(/\s+/)[0] ?? ""); } catch {}
         const q = new URLSearchParams();
-        if (first) q.set("p", decodeURIComponent(first));
         if (asso) q.set("t", "asso");
         const qs = q.toString();
         router.push(`/etablissements/merci${qs ? `?${qs}` : ""}`);

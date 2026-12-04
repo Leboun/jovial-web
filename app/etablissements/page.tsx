@@ -107,7 +107,7 @@ const paymentFeatures = [
   {
     icon: CreditCard,
     title: "Réservations payées en ligne",
-    desc: "Tes clients réservent et paient directement dans l'app. Notre commission n'est que de 5 % : tu reçois 95 % du montant moins les frais de carte (~1,5 % + 0,25 €), versés automatiquement sur ton compte.",
+    desc: "Tes clients réservent et paient directement dans l'app. Notre commission n'est que de 5 % TTC : tu reçois 95 % du montant moins les frais de carte (~1,5 % + 0,25 €), versés automatiquement sur ton compte.",
   },
   {
     icon: QrCode,
@@ -140,15 +140,20 @@ export default function EtablissementsPage() {
 
         <div className="max-w-5xl mx-auto relative flex flex-col lg:flex-row items-center gap-10">
           <div className="w-full lg:flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-white/20">
+            <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-white/20">
               🏪 Pour les établissements
+            </div>
+            {/* Audit 04/12/2026 : la gratuité dit tout de suite, avant même les prix. */}
+            <div className="mb-6 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 bg-[#FFE8BF] text-[#242D41] text-sm font-bold px-4 py-2 rounded-2xl">
+              🎁 Gratuit jusqu&apos;au 30 juin 2027 inclus
+              <span className="font-semibold text-[#242D41]/70">· rien n&apos;est débité avant le 1er juillet</span>
             </div>
             <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.02] mb-6">
               Ton établissement mérite{" "}
               <span className="text-[#8FD9CF]">d&apos;être découvert.</span>
             </h1>
             <p className="text-white/75 text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
-              Bar, resto, salle d&apos;activités ou tiers-lieu : Jovial te met sous les yeux de ceux qui cherchent quoi faire près de chez toi — et leur permet de réserver et payer directement dans l&apos;app.
+              Bar, librairie, atelier, salle de jeux, resto ou tiers-lieu : Jovial te met sous les yeux de ceux qui cherchent quoi faire près de chez toi — et leur permet de réserver et payer directement dans l&apos;app.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
@@ -394,6 +399,12 @@ export default function EtablissementsPage() {
               Simple et transparent
             </h2>
             <p className="text-gray-600">Prix HT (TVA 20 % en plus). Mensuel sans engagement, ou à l&apos;année pour économiser.</p>
+            <p className="mt-4 inline-block bg-[#FFE8BF] text-[#242D41] font-bold px-4 py-2 rounded-2xl">
+              🎁 Toutes les offres sont gratuites jusqu&apos;au 30 juin 2027 inclus : 1er prélèvement le 1er juillet 2027.
+            </p>
+            <p className="mt-3 text-gray-600 text-sm">
+              Billetterie et réservations payées en ligne : 5 % TTC de commission sur les ventes, 0 € sur les billets gratuits (10 % TTC sur les bons plans vendus dans l&apos;app).
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
@@ -473,7 +484,7 @@ export default function EtablissementsPage() {
               },
               {
                 q: "Combien je touche sur une réservation ou un billet ?",
-                a: "Notre commission n'est que de 5 %. Tu reçois 95 % du montant, moins les frais de carte bancaire (~1,5 % + 0,25 €), versés automatiquement sur ton compte. Les billets gratuits, eux, ne te coûtent rien."
+                a: "Notre commission n'est que de 5 % TTC. Tu reçois 95 % du montant, moins les frais de carte bancaire (~1,5 % + 0,25 €), versés automatiquement sur ton compte. Les billets gratuits, eux, ne te coûtent rien."
               },
               {
                 q: "Et pour les Bons plans ?",

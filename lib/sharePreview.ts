@@ -100,9 +100,13 @@ export async function shareMetadata(kind: ShareKind, rawId: string | undefined, 
   const title = p?.title ?? "Jovial — Découvre les sorties près de toi";
   const description = p?.description ?? "Concerts, activités, tournois et sorties entre amis près de chez toi. Télécharge Jovial gratuitement.";
   const images = [{ url: p?.image || FALLBACK_IMAGE, alt: title }];
+  // Audit 04/12/2026 : profils, sorties et clubs = pages personnelles (prénom, photo) → pas
+  // dans Google. Le Break (fiche de démonstration, id 64) non plus.
+  const noindex = kind === "user" || kind === "outing" || kind === "club" || (kind === "venue" && id === "64");
   return {
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: "Jovial", locale: "fr_FR", type: kind === "event" ? "article" : "website", images },
     twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },

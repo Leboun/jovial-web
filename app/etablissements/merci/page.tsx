@@ -14,7 +14,8 @@ export default function MerciPage() {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     setAsso(sp.get("t") === "asso");
-    const p = sp.get("p") ?? "";
+    let p = "";
+    try { p = sessionStorage.getItem("jovial_lead_first") ?? ""; } catch {}
     setFirst(p.replace(/[^\p{L}\p{M}' -]/gu, "").slice(0, 30));
   }, []);
 

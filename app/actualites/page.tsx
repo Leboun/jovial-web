@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, Clock, MapPin } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
+import ProspectForm from "@/components/ProspectForm";
 import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -148,7 +148,7 @@ export default function MagazinePage() {
               Tu gères un établissement, organises des événements ou proposes des activités ? Dis-nous tout, on te recontacte.
             </p>
           </div>
-          <ContactForm />
+          <ProspectForm />
         </div>
       </section>
     </>

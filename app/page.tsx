@@ -5,7 +5,6 @@ import LoopingVideos from "@/components/LoopingVideos";
 import ScrollingBanner from "@/components/ScrollingBanner";
 import Link from "next/link";
 import { MapPin, Clock, CreditCard, QrCode, Ticket, Users } from "lucide-react";
-import { homeArticles } from "@/lib/articles";
 import { PREMIUM_ENABLED } from "@/lib/features";
 
 const steps = [
@@ -124,7 +123,7 @@ export default function HomePage() {
               <FlipCard
                 icon="🎯"
                 title="Activités & réservation"
-                desc="Fléchettes, billard, palet breton, baby-foot… Découvre les activités disponibles et réserve en quelques secondes."
+                desc="Ateliers, jeux de société, billard, escape game, palet breton… Découvre les activités disponibles et réserve en quelques secondes."
                 footer=""
               />
               <FlipCard
@@ -193,7 +192,7 @@ export default function HomePage() {
             <span className="w-6 h-px bg-white/50" />
           </span>
           <h2 className="text-4xl md:text-5xl font-black mt-2 mb-4 uppercase leading-tight">
-            Tu gères un bar, un resto, un lieu qui bouge ?
+            Tu gères un lieu ou une asso qui fait bouger ta ville ?
           </h2>
           <p className="text-white/75 text-lg max-w-2xl mx-auto leading-relaxed mb-8">
             Fais-toi trouver par ceux qui cherchent quoi faire près de chez toi — et encaisse réservations et billets directement dans l&apos;app.
@@ -281,65 +280,7 @@ export default function HomePage() {
       {/* Bandeau défilant */}
       <ScrollingBanner />
 
-      {/* Magazine */}
-      <section className="py-24 px-6 bg-[#FFF3DE]">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
-                <span className="w-6 h-px bg-[#EF6731]" />
-                Découvrir
-                <span className="w-6 h-px bg-[#EF6731]" />
-              </span>
-              <h2 className="text-4xl sm:text-5xl font-black mt-2 jovial-grad-text leading-tight uppercase">CE QUI SE PASSE <span className="text-[#EF6731]">PRÈS DE CHEZ TOI.</span></h2>
-              <p className="text-gray-600 text-lg mt-4 max-w-xl leading-relaxed">
-                Événements à venir, lieux d'activités, scènes locales — près de chez toi.
-              </p>
-            </div>
-            <Link
-              href="/actualites"
-              className="hidden md:inline-flex items-center gap-2 min-h-11 text-[#2B4E93] font-semibold text-sm hover:underline shrink-0"
-            >
-              Tous les articles →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {homeArticles(3).map((a) => (
-              <Link key={a.slug} href={`/actualites/${a.slug}`} className="group block">
-                <article className="bg-white border border-[#EAD2A6] rounded-2xl overflow-hidden hover:shadow-md transition-shadow h-full flex flex-col">
-                  <div className="h-1.5 w-full" style={{ backgroundColor: a.tagColor }} />
-                  <div className="p-6 flex flex-col flex-1">
-                    <span
-                      className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full mb-4 w-fit"
-                      style={{ backgroundColor: a.tagColor + "18", color: a.tagColor }}
-                    >
-                      {a.tagEmoji} {a.tag}
-                    </span>
-                    <h3 className="font-bold text-[#242D41] leading-snug mb-3 flex-1 group-hover:text-[#2B4E93] transition-colors">
-                      {a.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-4 line-clamp-2">{a.excerpt}</p>
-                    <div className="flex items-center justify-between mt-auto">
-                      <span className="flex items-center gap-1 text-xs text-gray-400">
-                        <Clock size={11} />
-                        {a.readTime} de lecture
-                      </span>
-                      <span className="text-[#2B4E93] text-sm font-semibold group-hover:underline">Lire →</span>
-                    </div>
-                  </div>
-                </article>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center md:hidden">
-            <Link href="/actualites" className="inline-flex items-center min-h-11 px-2 text-[#2B4E93] font-semibold text-sm hover:underline">
-              Voir tous les articles →
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Audit 04/12/2026 : bloc Magazine retiré de l'accueil (articles de l'été 2026, périmés). Le magazine reste sur /actualites. */}
 
       {/* FAQ utilisateurs */}
       <section className="py-24 px-6 bg-white border-t border-[#EAD2A6]">
