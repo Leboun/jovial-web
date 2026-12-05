@@ -1,7 +1,3 @@
-"use client";
-
-import { useRef, useState } from "react";
-
 interface FlipCardProps {
   icon: string;
   title: string;
@@ -10,90 +6,33 @@ interface FlipCardProps {
   footer?: string;
 }
 
+// Carte « avantage » (05/12/2026) : ce n'est plus une carte retournable. Avant, la face avant
+// ne montrait qu'une icône et un titre dans une grande carte qui paraissait vide, et le texte
+// n'apparaissait qu'au survol (invisible sans souris). Désormais tout est lisible d'un coup
+// d'œil, dans une carte compacte au style cartoon de la charte. Nom gardé pour ne pas
+// toucher aux pages qui l'utilisent.
 export default function FlipCard({ icon, title, desc, accent = "#2B4E93", footer = "Inclus dans toutes les offres" }: FlipCardProps) {
-  const [flipped, setFlipped] = useState(false);
-  const toggle = () => setFlipped((f) => !f);
-
-  // Souris : le survol suffit. Tactile (pas de vrai hover) : le tap bascule.
-  const hoverable = useRef<boolean | null>(null);
-  const canHover = () => {
-    if (hoverable.current === null && typeof window !== "undefined") {
-      hoverable.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    }
-    return hoverable.current ?? false;
-  };
-
+  const bar = accent === "#2B4E93" ? "#EF6731" : accent;
   return (
-    <div
-      style={{ perspective: "1000px", cursor: "pointer", userSelect: "none" }}
-      className="h-[200px] sm:h-[220px]"
-      onMouseEnter={() => canHover() && setFlipped(true)}
-      onMouseLeave={() => canHover() && setFlipped(false)}
-      onClick={() => !canHover() && toggle()}
-      role="button"
-      tabIndex={0}
-      aria-label={`${title} — survole ou appuie pour ${flipped ? "revenir" : "en savoir plus"}`}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          toggle();
-        }
-      }}
-    >
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100%",
-          transformStyle: "preserve-3d",
-          transition: "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)",
-          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        }}
-      >
-        {/* Face avant */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-          }}
-          className="cartoon-card p-6 sm:p-7 flex flex-col justify-between"
-        >
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-[#D8F0EE]">
-            {icon}
-          </div>
-          <div>
-            <h3 className="text-[#242D41] font-extrabold text-xl leading-snug">{title}</h3>
-            <div className="w-8 h-1 mt-3 rounded-full" style={{ backgroundColor: accent === "#2B4E93" ? "#EF6731" : accent }} />
-          </div>
+    <div className="cartoon-card h-full p-5 sm:p-6 flex flex-col gap-3 transition-transform duration-200 hover:-translate-y-1">
+      <div className="flex items-center gap-3">
+        <div className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-xl bg-[#D8F0EE]" aria-hidden="true">
+          {icon}
         </div>
-
-        {/* Face arrière */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(180deg)",
-            // Dos ORANGE de la charte (choix d'Esteban 27/11/2026, comme « Et plein d'autres plans » dans l'appli),
-            // texte bleu nuit, contour + ombre bleu nuit.
-            background: "#EF6731",
-            border: "2.5px solid #242D41",
-            boxShadow: "5px 5px 0 #242D41",
-          }}
-          className="rounded-[24px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden"
-        >
-          <p className="text-[#242D41] text-base leading-relaxed font-bold">{desc}</p>
-          {footer ? (
-            <div className="flex items-center gap-2 text-[#242D41] font-bold text-sm">
-              <div className="w-6 h-6 bg-[#FFE8BF] rounded-full flex items-center justify-center text-xs shrink-0">✓</div>
-              {footer}
-            </div>
-          ) : null}
+        <div className="min-w-0">
+          <h3 className="text-[#242D41] font-extrabold text-lg leading-snug">{title}</h3>
+          <div className="w-7 h-1 mt-1.5 rounded-full" style={{ backgroundColor: bar }} />
         </div>
       </div>
+      <p className="text-[#4B5563] text-[15px] leading-relaxed">{desc}</p>
+      {footer ? (
+        <div className="mt-auto pt-1">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFE8BF] text-[#242D41] text-xs font-bold px-3 py-1.5">
+            <span aria-hidden="true">✓</span>
+            {footer}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
