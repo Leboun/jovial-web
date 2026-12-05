@@ -111,19 +111,19 @@ export default function HomePage() {
               <FlipCard
                 icon="🗺️"
                 title="Carte interactive"
-                desc="Explore bars, restaurants, guinguettes, tiers-lieux et bien plus autour de toi — en temps réel."
+                desc="Explore bars, restaurants, librairies, tiers-lieux et bien plus autour de toi — en temps réel."
                 footer=""
               />
               <FlipCard
                 icon="📅"
                 title="Événements à venir"
-                desc="Concerts, tournois, diffusions de matchs… Ne rate plus rien et ajoute les événements directement à ton agenda."
+                desc="Concerts, tournois, diffusions de matchs, rencontres d'auteurs, fêtes de village… Ne rate plus rien et ajoute les événements directement à ton agenda."
                 footer=""
               />
               <FlipCard
                 icon="🎯"
                 title="Activités & réservation"
-                desc="Ateliers, jeux de société, billard, escape game, palet breton… Découvre les activités disponibles et réserve en quelques secondes."
+                desc="Ateliers, café céramique, jeux de société, fléchettes, escape game… Découvre les activités disponibles et réserve en quelques secondes."
                 footer=""
               />
               <FlipCard

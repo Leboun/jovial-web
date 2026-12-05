@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const ENDINGS = ["ici.", "sur Jovial."];
+const ENDINGS = ["ici.", "avec Jovial."];
 
 export default function HeroTagline() {
   const [index, setIndex] = useState(0);
@@ -16,15 +16,17 @@ export default function HeroTagline() {
 
   return (
     <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-white text-center">
-      {/* Audit 04/12/2026 : le titre dit ce qu'est Jovial (avant : « Les meilleurs moments commencent… »). */}
-      Les sorties près de chez toi, c&apos;est{" "}
-      {/* Les deux fins restent dans le DOM (SEO stable) — on n'anime que l'opacité, empilées dans une même cellule grid. */}
-      <span className="grid">
+      {/* 05/12/2026 : retour à « Les meilleurs moments commencent… », préféré par Esteban. */}
+      Les meilleurs moments commencent{" "}
+      {/* Les deux fins restent dans le DOM (SEO stable) — on n'anime que l'opacité, empilées dans une
+          même cellule. inline-grid (et non grid) : la fin reste sur la ligne du texte au lieu de
+          partir seule sur sa propre ligne. */}
+      <span className="inline-grid justify-items-center md:justify-items-start align-top">
         {ENDINGS.map((ending, i) => (
           <span
             key={ending}
             aria-hidden={index === i ? undefined : true}
-            className="text-[#5CB6AC] transition-opacity duration-500"
+            className="text-[#5CB6AC] transition-opacity duration-500 whitespace-nowrap"
             style={{ gridArea: "1 / 1", opacity: index === i ? 1 : 0 }}
           >
             {ending}
