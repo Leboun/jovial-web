@@ -84,3 +84,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .jovi-float, .jovi-shadow { animation: none; }
 }
+/* Petits éléments cartoon autour de Jovi (étoile, trait, croix) : légère oscillation décalée. */
+.jovi-deco-a { animation: jovi-wiggle 4s ease-in-out infinite; }
+.jovi-deco-b { animation: jovi-wiggle 5s ease-in-out infinite reverse; }
+.jovi-deco-c { animation: jovi-wiggle 3.5s ease-in-out infinite 0.6s; }
+@keyframes jovi-wiggle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(10deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jovi-deco-a, .jovi-deco-b, .jovi-deco-c { animation: none; }
+}

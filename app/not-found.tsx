@@ -5,10 +5,10 @@ export default function NotFound() {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 bg-[#2B4E93] text-white">
       <Image
-        src="/jovi-sticker.png"
+        src="/jovi-inverse.png"
         alt="Jovi, la mascotte Jovial"
-        width={1100}
-        height={1212}
+        width={1000}
+        height={1112}
         sizes="200px"
         className="jovi-float w-[170px] md:w-[200px] h-auto mb-8 drop-shadow-[0_20px_26px_rgba(0,0,0,0.35)]"
       />

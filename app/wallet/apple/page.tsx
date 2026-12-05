@@ -34,7 +34,7 @@ export default function AppleWalletPage() {
     <div style={{ position: "fixed", inset: 0, zIndex: 100, overflowY: "auto", background: "#2B4E93", color: "#fff", display: "flex", flexDirection: "column" }}>
     <div style={{ margin: "auto 0", display: "flex", flexDirection: "column", alignItems: "center", padding: "28px 16px", gap: 18, textAlign: "center" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/jovi-sticker.png" alt="Jovi, la mascotte Jovial" width={100} height={110} style={{ filter: "drop-shadow(0 14px 20px rgba(0,0,0,0.35))" }} />
+      <img src="/jovi-inverse.png" alt="Jovi, la mascotte Jovial" width={100} height={110} style={{ filter: "drop-shadow(0 14px 20px rgba(0,0,0,0.35))" }} />
       {checked && !passUrl ? (
         <div style={card}>
           <h1 style={{ fontSize: 21, fontWeight: 800, margin: "0 0 8px", color: "#2B4E93" }}>Ce lien a expiré</h1>

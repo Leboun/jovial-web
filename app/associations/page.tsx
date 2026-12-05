@@ -1,8 +1,8 @@
 import { Check, MapPin, Ticket, Users } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import ProspectForm from "@/components/ProspectForm";
 import FlipCard from "@/components/FlipCard";
+import JoviHero from "@/components/JoviHero";
 
 export const metadata: Metadata = {
   title: "Jovial pour les associations — Visibilité locale & billetterie",
@@ -145,22 +145,8 @@ export default function AssociationsPage() {
             </div>
           </div>
 
-          {/* Mascotte — desktop uniquement. Jovi en autocollant (contour crème) pour ressortir sur le bleu,
-              avec halo et léger flottement : remplace le rond beige (retour d'Esteban, 05/12/2026). */}
-          <div className="hidden lg:flex relative shrink-0 items-center justify-center w-[340px] h-[380px] xl:w-[380px] xl:h-[420px]">
-            <div aria-hidden="true" className="absolute inset-8 rounded-full bg-[#5CB6AC]/45 blur-3xl" />
-            <div aria-hidden="true" className="absolute top-10 right-6 w-24 h-24 rounded-full bg-[#EF6731]/30 blur-2xl" />
-            <div aria-hidden="true" className="jovi-shadow absolute bottom-4 w-36 h-5 rounded-[50%] bg-black blur-md" />
-            <Image
-              src="/jovi-sticker.png"
-              alt="Jovi, la mascotte Jovial"
-              width={1100}
-              height={1212}
-              sizes="320px"
-              priority
-              className="jovi-float relative w-[280px] xl:w-[315px] h-auto drop-shadow-[0_22px_28px_rgba(0,0,0,0.35)]"
-            />
-          </div>
+          {/* Mascotte (desktop) : Jovi aux couleurs inversées + éléments cartoon — 05/12/2026 */}
+          <JoviHero />
         </div>
       </section>
 
