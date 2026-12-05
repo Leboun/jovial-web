@@ -5,12 +5,12 @@ export default function NotFound() {
   return (
     <section className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24 pb-16 bg-[#2B4E93] text-white">
       <Image
-        src="/mascotte.png"
-        alt="La mascotte Jovial"
-        width={2953}
-        height={3283}
-        sizes="180px"
-        className="w-[160px] md:w-[180px] h-auto mb-8 drop-shadow-2xl"
+        src="/jovi-sticker.png"
+        alt="Jovi, la mascotte Jovial"
+        width={1100}
+        height={1212}
+        sizes="200px"
+        className="jovi-float w-[170px] md:w-[200px] h-auto mb-8 drop-shadow-[0_20px_26px_rgba(0,0,0,0.35)]"
       />
       <p className="text-[#5CB6AC] font-black text-sm uppercase tracking-[0.2em] mb-3">Erreur 404</p>
       <h1 className="text-4xl md:text-5xl font-black uppercase leading-tight mb-4">

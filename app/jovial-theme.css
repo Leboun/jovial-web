@@ -68,3 +68,19 @@ body {
 .btn-cream:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 /* Orange « texte » lisible sur fond clair (petits sur-titres). */
 .text-orange-deep { color: #B9461B; }
+
+/* Jovi en « autocollant » (contour crème découpé) sur les fonds bleus — 05/12/2026.
+   Remplace l'ancien rond beige : flottement léger, halo teal derrière, ombre au sol. */
+.jovi-float { animation: jovi-float 5.5s ease-in-out infinite; transform-origin: 50% 80%; }
+.jovi-shadow { animation: jovi-shadow 5.5s ease-in-out infinite; }
+@keyframes jovi-float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+@keyframes jovi-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .35; }
+  50% { transform: scaleX(.82); opacity: .22; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jovi-float, .jovi-shadow { animation: none; }
+}

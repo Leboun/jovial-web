@@ -145,15 +145,20 @@ export default function AssociationsPage() {
             </div>
           </div>
 
-          {/* Mascotte — desktop uniquement, sur un rond crème : Jovi (bleu / orange) se confondait avec le bandeau bleu (retour d'Esteban, 27/11/2026). */}
-          <div className="hidden lg:flex shrink-0 items-center justify-center w-[300px] h-[300px] xl:w-[330px] xl:h-[330px] rounded-full bg-[#FFE8BF] border-4 border-[#FFF7EA] shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+          {/* Mascotte — desktop uniquement. Jovi en autocollant (contour crème) pour ressortir sur le bleu,
+              avec halo et léger flottement : remplace le rond beige (retour d'Esteban, 05/12/2026). */}
+          <div className="hidden lg:flex relative shrink-0 items-center justify-center w-[340px] h-[380px] xl:w-[380px] xl:h-[420px]">
+            <div aria-hidden="true" className="absolute inset-8 rounded-full bg-[#5CB6AC]/45 blur-3xl" />
+            <div aria-hidden="true" className="absolute top-10 right-6 w-24 h-24 rounded-full bg-[#EF6731]/30 blur-2xl" />
+            <div aria-hidden="true" className="jovi-shadow absolute bottom-4 w-36 h-5 rounded-[50%] bg-black blur-md" />
             <Image
-              src="/mascotte.png"
-              alt="La mascotte Jovial"
-              width={2953}
-              height={3283}
-              sizes="260px"
-              className="w-[190px] xl:w-[210px] h-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]"
+              src="/jovi-sticker.png"
+              alt="Jovi, la mascotte Jovial"
+              width={1100}
+              height={1212}
+              sizes="320px"
+              priority
+              className="jovi-float relative w-[280px] xl:w-[315px] h-auto drop-shadow-[0_22px_28px_rgba(0,0,0,0.35)]"
             />
           </div>
         </div>

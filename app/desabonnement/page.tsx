@@ -30,7 +30,7 @@ export default function DesabonnementPage() {
   return (
     <main className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
       <div className="max-w-xl mx-auto text-center">
-        <Image src="/wallet/jovi-tile.png" alt="Jovi, la mascotte Jovial" width={100} height={100} className="mx-auto rounded-3xl mb-6" />
+        <Image src="/jovi-sticker.png" alt="Jovi, la mascotte Jovial" width={1100} height={1212} sizes="120px" className="mx-auto w-[110px] h-auto mb-6 drop-shadow-[0_16px_22px_rgba(0,0,0,0.35)]" />
         {state === "done" ? (
           <>
             <h1 className="text-4xl font-bold mb-4">C&apos;est fait 👋</h1>

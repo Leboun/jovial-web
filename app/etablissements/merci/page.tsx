@@ -22,7 +22,7 @@ export default function MerciPage() {
   return (
     <main className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
       <div className="max-w-xl mx-auto text-center">
-        <Image src="/wallet/jovi-tile.png" alt="Jovi, la mascotte Jovial" width={110} height={110} className="mx-auto rounded-3xl mb-6" />
+        <Image src="/jovi-sticker.png" alt="Jovi, la mascotte Jovial" width={1100} height={1212} sizes="130px" className="jovi-float mx-auto w-[120px] h-auto mb-6 drop-shadow-[0_16px_22px_rgba(0,0,0,0.35)]" />
         <h1 className="text-4xl sm:text-5xl font-bold mb-4">Merci{first ? ` ${first}` : ""} ! 🎉</h1>
         <p className="text-white/80 text-lg leading-relaxed mb-8">
           Ta demande est bien arrivée. {DEMO_BOOKING_URL
