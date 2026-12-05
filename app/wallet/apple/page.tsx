@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SUPABASE_URL } from "@/lib/supabasePublic";
+import JoviHero from "@/components/JoviHero";
 
 // AJOUT D'UN BILLET À APPLE WALLET (nov. 2026) : page d'accueil du lien « Ajouter à Apple
 // Wallet » (e-mail de billet ET appli). Avant, le lien ouvrait directement le fichier .pkpass :
@@ -33,8 +34,7 @@ export default function AppleWalletPage() {
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 100, overflowY: "auto", background: "#2B4E93", color: "#fff", display: "flex", flexDirection: "column" }}>
     <div style={{ margin: "auto 0", display: "flex", flexDirection: "column", alignItems: "center", padding: "28px 16px", gap: 18, textAlign: "center" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/jovi-inverse.png" alt="Jovi, la mascotte Jovial" width={100} height={110} style={{ filter: "drop-shadow(0 14px 20px rgba(0,0,0,0.35))" }} />
+      <JoviHero width={140} />
       {checked && !passUrl ? (
         <div style={card}>
           <h1 style={{ fontSize: 21, fontWeight: 800, margin: "0 0 8px", color: "#2B4E93" }}>Ce lien a expiré</h1>
