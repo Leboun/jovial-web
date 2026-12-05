@@ -111,7 +111,7 @@ export default function HomePage() {
               <FlipCard
                 icon="🗺️"
                 title="Carte interactive"
-                desc="Explore bars, restaurants, librairies, tiers-lieux et bien plus autour de toi — en temps réel."
+                desc="Explore bars, restaurants, tiers-lieux, librairies et bien plus autour de toi — en temps réel."
                 footer=""
               />
               <FlipCard
