@@ -36,7 +36,7 @@ const plans = [
       "Visible par tous ceux qui cherchent une sortie près de chez eux",
       "Ton épingle sur la carte pendant tes événements (le temps de l'événement)",
       "Ton premier événement de l'année dans l'agenda Jovial",
-      "Billetterie intégrée : billets gratuits ou payants, QR scanné à l'entrée",
+      "Billetterie intégrée : QR scanné à l'entrée",
     ],
     cta: "Commencer gratuitement",
     ctaHref: "https://pro.getjovial.fr/establishment/asso/offers",
