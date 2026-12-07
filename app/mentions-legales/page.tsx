@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function MentionsLegalesPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 pt-28 pb-20 text-[#242D41]">
+    <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Mentions légales</h1>
       <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 27 septembre 2026</p>
 
