@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 27 novembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 8 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -80,6 +80,52 @@ export default function CguPage() {
           d&apos;interagir avec une communauté (amis, clubs, publications, messagerie), d&apos;organiser et
           de rejoindre des sorties, de réserver ou d&apos;acheter des billets, et de souscrire à
           l&apos;offre Jovial+. Le Service est susceptible d&apos;évoluer.
+        </p>
+      </section>
+
+      <section className="space-y-3 mb-8">
+        <h2 className="text-xl font-bold">Article 6 bis — Classement des lieux et des contenus, mises en avant</h2>
+        <h3 className="font-semibold">6 bis.1 — Classement par défaut</h3>
+        <p className="text-gray-700 leading-relaxed">
+          Dans Jovial, les lieux, événements, bons plans et associations sont classés selon la distance
+          qui les sépare de l&apos;Utilisateur : les plus proches d&apos;abord. Pour les événements, la date
+          sert de second critère. Les catégories d&apos;activités sont présentées dans un ordre fixe, qui met
+          en premier les activités les plus pratiquées dans la région de l&apos;Utilisateur. Les filtres
+          choisis par l&apos;Utilisateur (rayon, activité, date, ville) s&apos;appliquent à ce classement.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Ce classement ne dépend ni de l&apos;offre souscrite par un établissement ou une association, ni
+          d&apos;un paiement. Un établissement abonné n&apos;est pas mieux classé qu&apos;un autre dans les listes
+          ordinaires.
+        </p>
+        <h3 className="font-semibold">6 bis.2 — Suggestions personnalisées</h3>
+        <p className="text-gray-700 leading-relaxed">
+          La rubrique « Les idées de Jovi » propose des événements choisis selon les centres d&apos;intérêt
+          indiqués par l&apos;Utilisateur et sa position. Elle porte la mention « Pour toi » et ne contient
+          aucun emplacement payant.
+        </p>
+        <h3 className="font-semibold">6 bis.3 — Mises en avant sponsorisées</h3>
+        <p className="text-gray-700 leading-relaxed">
+          Certains emplacements sont réservés aux établissements et associations qui ont souscrit une offre
+          payante de Jovial ou acheté une mise en avant :
+        </p>
+        <ul className="list-disc pl-5 text-gray-700 leading-relaxed space-y-1">
+          <li>le « Coup de projecteur », présenté sous le titre « À découvrir aujourd&apos;hui » et sur la carte ;</li>
+          <li>la « Sélection Jovial » ;</li>
+          <li>les événements « À la une ».</li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">
+          Ces emplacements sont signalés par la mention « Sponsorisé ». Ils sont attribués selon les
+          réservations faites par les établissements et associations, dans la limite d&apos;un nombre de
+          places par zone géographique, et uniquement aux Utilisateurs situés à proximité. Le contenu mis en
+          avant (lieu, événement, bon plan ou activité) est choisi par l&apos;établissement ou
+          l&apos;association. Jovial vérifie qu&apos;il correspond à une offre réelle, publiée sur le Service.
+        </p>
+        <h3 className="font-semibold">6 bis.4 — Notifications des établissements</h3>
+        <p className="text-gray-700 leading-relaxed">
+          Un établissement peut, dans le cadre de son offre, envoyer une notification aux Utilisateurs qui
+          l&apos;ont mis en favori ou qui ont accepté les notifications de proximité. Chaque Utilisateur peut
+          désactiver ces notifications à tout moment dans les réglages de l&apos;application.
         </p>
       </section>
 
