@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 8 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 10 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -184,6 +184,54 @@ export default function CguPage() {
           contenu numérique fourni immédiatement, vous demandez son exécution immédiate et renoncez à
           votre droit de rétractation dès le début de cette exécution (art. L.221-28 du code de la
           consommation).
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Lorsqu&apos;un essai gratuit est proposé, il n&apos;est accordé qu&apos;une fois par compte de la
+          boutique (App Store ou Google Play). Sa durée est indiquée avant la souscription. Sans résiliation
+          avant la fin de l&apos;essai, l&apos;abonnement payant démarre automatiquement au prix affiché. Une
+          personne qui a déjà bénéficié d&apos;un essai voit directement le prix de l&apos;abonnement.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Prévente : certains événements peuvent être réservés en priorité par les membres Jovial+ pendant
+          24 heures au plus. La date d&apos;ouverture de la billetterie à tous est affichée sur la fiche de
+          l&apos;événement. L&apos;établissement organisateur peut l&apos;avancer à tout moment.
+        </p>
+      </section>
+
+      <section className="space-y-3 mb-8">
+        <h2 className="text-xl font-bold">Article 9 bis — Parrainage d&apos;établissements</h2>
+        <p className="text-gray-700 leading-relaxed">
+          Tout Utilisateur peut obtenir dans l&apos;application un code de parrainage personnel et le
+          transmettre à un établissement ou à une association qui ne dispose pas encore d&apos;un compte
+          Jovial Pro.
+        </p>
+        <p className="text-gray-700 leading-relaxed"><strong>Conditions.</strong> Le parrainage est pris en compte uniquement si :</p>
+        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+          <li>le code est saisi lors de l&apos;inscription de l&apos;établissement ;</li>
+          <li>l&apos;établissement souscrit ensuite un abonnement Jovial Pro payant ;</li>
+          <li>
+            l&apos;établissement s&apos;acquitte effectivement de cet abonnement : la première année réglée
+            pour une offre annuelle, ou trois mois réglés pour une offre mensuelle.
+          </li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">
+          Les périodes gratuites (offre fondateur, gratuité temporaire, essais), les montants remboursés et
+          les ajustements liés à un changement d&apos;offre ne comptent pas. Un établissement qui quitte
+          Jovial avant d&apos;avoir rempli ces conditions ne génère aucune récompense. Il est impossible de
+          se parrainer soi-même, y compris au moyen d&apos;un autre compte.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          <strong>Récompense.</strong> Une fois les conditions remplies, le parrain reçoit trois mois de
+          Jovial+ offerts. Ils s&apos;ajoutent à la fin de son accès en cours. S&apos;il est abonné par
+          Google Play, sa prochaine échéance est reportée d&apos;autant : il n&apos;est pas prélevé pendant
+          cette période. La récompense n&apos;est ni échangeable, ni convertible en argent, ni cessible. Le
+          parrain est notifié lorsque le parrainage est validé, puis lorsque les mois sont crédités.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          <strong>Abus.</strong> Jovial peut refuser ou annuler une récompense obtenue par fraude ou en
+          violation des présentes CGU : faux établissement, comptes multiples, code diffusé de manière
+          trompeuse… Jovial peut modifier ou arrêter le programme de parrainage pour l&apos;avenir. Les
+          parrainages déjà validés restent acquis.
         </p>
       </section>
 
