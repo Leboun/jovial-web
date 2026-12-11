@@ -9,7 +9,7 @@ export default function CgvPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales de vente</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 3 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 11 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet et vendeur</h2>
@@ -157,6 +157,7 @@ export default function CgvPage() {
           <li>Le paiement est <strong>encaissé directement par l&apos;organisateur</strong>, sur son propre compte de paiement ouvert auprès de <strong>Stripe</strong> (Stripe Connect). Jovial ne détient à aucun moment les fonds de l&apos;acheteur.</li>
           <li>Jovial perçoit une commission TVA comprise (5 % TTC pour la billetterie et les réservations, soit 4,17 % HT ; 10 % TTC pour les bons plans, soit 8,33 % HT), prélevée automatiquement par Stripe au moment du paiement. Jovial adresse chaque mois à l&apos;organisateur une facture récapitulative de ses commissions. Les frais de traitement du paiement par Stripe sont distincts de la commission et à la charge de l&apos;organisateur.</li>
           <li>En cas de remboursement, l&apos;acheteur est remboursé par l&apos;organisateur via Stripe, sur le moyen de paiement utilisé, et Jovial restitue la part de commission correspondante.</li>
+          <li><strong>Crédit Jovial.</strong> Un acheteur peut régler une partie du prix d&apos;un billet avec un crédit Jovial, offert par Jovial (notamment dans le cadre du parrainage). L&apos;organisateur perçoit le prix complet : la part réglée par carte lui est versée comme d&apos;habitude via Stripe, et Jovial lui verse la part réglée avec le crédit, depuis son propre compte, après l&apos;événement. La commission de Jovial est calculée sur le prix complet du billet. Si le billet est remboursé, la part payée par carte est remboursée à l&apos;acheteur sur sa carte et la part payée avec le crédit lui est restituée sur son crédit ; si Jovial avait déjà versé cette part à l&apos;organisateur, il la reprend.</li>
           <li>L&apos;organisateur est seul responsable de la description, de la tenue, de l&apos;accès, de l&apos;annulation et du remboursement de son événement ou de son offre.</li>
           <li>Toute réclamation relative à un événement ou à une offre doit être adressée en priorité à l&apos;organisateur.</li>
         </ul>

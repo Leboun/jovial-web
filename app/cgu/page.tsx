@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 10 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 11 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -221,11 +221,35 @@ export default function CguPage() {
           se parrainer soi-même, y compris au moyen d&apos;un autre compte.
         </p>
         <p className="text-gray-700 leading-relaxed">
-          <strong>Récompense.</strong> Une fois les conditions remplies, le parrain reçoit trois mois de
-          Jovial+ offerts. Ils s&apos;ajoutent à la fin de son accès en cours. S&apos;il est abonné par
-          Google Play, sa prochaine échéance est reportée d&apos;autant : il n&apos;est pas prélevé pendant
-          cette période. La récompense n&apos;est ni échangeable, ni convertible en argent, ni cessible. Le
-          parrain est notifié lorsque le parrainage est validé, puis lorsque les mois sont crédités.
+          <strong>Récompense.</strong> Une fois les conditions remplies, le parrain reçoit, à son choix dans
+          l&apos;application :
+        </p>
+        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+          <li>un crédit Jovial de 20 euros ;</li>
+          <li>
+            ou, là où l&apos;abonnement Jovial+ est proposé, trois mois de Jovial+ offerts. Ils s&apos;ajoutent
+            à la fin de son accès en cours. S&apos;il est abonné par Google Play, sa prochaine échéance est
+            reportée d&apos;autant : il n&apos;est pas prélevé pendant cette période.
+          </li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">
+          Sans choix de sa part, le parrain reçoit le crédit. Un même Utilisateur peut recevoir au plus cinq
+          crédits de parrainage sur douze mois glissants ; au-delà, la récompense prend la forme de trois mois
+          de Jovial+ lorsque cet abonnement est proposé. Il est impossible de parrainer un établissement dont
+          on est le titulaire, le gérant, l&apos;associé ou un membre de l&apos;équipe. La récompense est
+          personnelle ; elle n&apos;est ni échangeable, ni convertible en argent, ni cessible. Le parrain est
+          notifié lorsque le parrainage est validé.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          <strong>Crédit Jovial.</strong> Le crédit est offert gratuitement par Jovial ; il ne peut être ni
+          acheté, ni rechargé. Il s&apos;utilise uniquement pour régler une partie du prix de billets achetés
+          dans l&apos;application, auprès de tout établissement partenaire, à l&apos;exception de
+          l&apos;établissement parrainé. Il ne peut pas être utilisé sur place, dans l&apos;établissement. Une
+          partie du prix reste toujours payée par carte : au moins 0,50 euro, et au moins le montant de la
+          commission de Jovial. Le crédit est valable douze mois à compter de son attribution ; la date
+          d&apos;expiration est indiquée dans l&apos;application. Il n&apos;est ni remboursable, ni convertible
+          en argent. En cas d&apos;annulation ou de remboursement d&apos;un billet, la part payée avec le crédit
+          est restituée sur le crédit, et reste utilisable au moins trente jours.
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Abus.</strong> Jovial peut refuser ou annuler une récompense obtenue par fraude ou en
