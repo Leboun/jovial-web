@@ -242,13 +242,14 @@ export default function CguPage() {
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Crédit Jovial.</strong> Le crédit est offert gratuitement par Jovial ; il ne peut être ni
-          acheté, ni rechargé. Il s&apos;utilise uniquement pour régler une partie du prix de billets achetés
-          dans l&apos;application, auprès de tout établissement partenaire, à l&apos;exception de
+          acheté, ni rechargé. Il s&apos;utilise uniquement pour régler une partie du prix de billets, de réservations
+          d&apos;activités ou de bons plans achetés dans l&apos;application, auprès de tout établissement partenaire, à l&apos;exception de
           l&apos;établissement parrainé. Il ne peut pas être utilisé sur place, dans l&apos;établissement. Une
           partie du prix reste toujours payée par carte : au moins 0,50 euro, et au moins le montant de la
           commission de Jovial. Le crédit est valable douze mois à compter de son attribution ; la date
           d&apos;expiration est indiquée dans l&apos;application. Il n&apos;est ni remboursable, ni convertible
-          en argent. En cas d&apos;annulation ou de remboursement d&apos;un billet, la part payée avec le crédit
+          en argent. En cas d&apos;annulation ou de remboursement d&apos;un billet, d&apos;une réservation ou d&apos;un bon
+          plan, la part payée avec le crédit
           est restituée sur le crédit, et reste utilisable au moins trente jours.
         </p>
         <p className="text-gray-700 leading-relaxed">
