@@ -247,9 +247,9 @@ Souvent **jusqu'à 1 h ou 2 h du matin** sur les scènes électro et dans les ba
 
 La Fête de la Musique, ce n'est pas le truc de tout le monde — et c'est très bien comme ça. Si les foules et les décibels, très peu pour vous, la Bretagne a de quoi occuper votre soirée autrement : rien de tel qu'un **bar à fléchettes** pour passer un bon moment entre amis, au calme, un verre à la main. On vous a justement préparé le guide des **[meilleurs bars à fléchettes de Bretagne](/actualites/meilleurs-bars-flechettes-bretagne-2026)** — de quoi viser dans le mille pendant que la ville chante.
 
-## Jovial, votre radar à bonnes soirées en Bretagne 🎶
+## Jovial, votre radar à bons plans toute l'année 🎶
 
-Vous avez aimé ne rien rater de la Fête de la Musique ? Imaginez la même chose **toute l'année**. **Jovial**, c'est l'application bretonne qui rassemble au même endroit les concerts, soirées et bonnes adresses près de chez vous — pour savoir en un coup d'œil **quoi faire ce soir**, sans éplucher dix sites différents.
+Vous avez aimé ne rien rater de la Fête de la Musique ? Imaginez la même chose **toute l'année**. **Jovial**, c'est l'application qui rassemble au même endroit les concerts, activités, événements et bonnes adresses près de chez vous — pour savoir en un coup d'œil **quoi faire**, sans éplucher dix sites différents.
 
 📲 *Disponible sur l'App Store et Google Play — gratuit, sans publicité.*
 
