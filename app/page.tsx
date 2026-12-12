@@ -9,8 +9,8 @@ import type { Metadata } from "next";
 import { PREMIUM_ENABLED } from "@/lib/features";
 
 // Audit du site, lot 2 (12/12/2026, C12) : le titre de l'onglet et de Google dit ce qu'est
-// Jovial (une appli) et où (Bretagne). Canonical de l'accueil (C8).
-const HOME_TITLE = "Jovial — l'appli des sorties et activités près de chez toi en Bretagne";
+// Jovial (une appli), sans citer de région : Jovial est une appli nationale (12/12). Canonical de l'accueil (C8).
+const HOME_TITLE = "Jovial — l'appli des sorties et activités près de chez toi";
 const HOME_DESCRIPTION = "Sortir, jouer, se retrouver : concerts, comedy clubs, tournois, activités, événements… tout ce qui t'attend près de chez toi, à réserver en deux clics.";
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
