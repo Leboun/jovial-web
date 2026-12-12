@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
 // Page relais de profil : getjovial.fr/u/<userId>
-// Sur mobile → tente d'ouvrir l'app (schéma jovial://u/<id>) sur le profil de la personne
+// Sur mobile avec l'appli → le lien universel l'ouvre sur le profil de la personne
 // (où l'on peut la suivre). Sinon → bouton « Ouvrir dans l'app » + « Découvre Jovial ».
 export default function UserProfileRelayPage() {
   const params = useParams();
@@ -13,14 +12,9 @@ export default function UserProfileRelayPage() {
   const userId = Array.isArray(raw) ? raw[0] : (raw as string | undefined);
   const deepLink = userId ? `jovial://u/${encodeURIComponent(userId)}` : null;
 
-  useEffect(() => {
-    if (!deepLink) return;
-    const isMobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
-    if (isMobile) {
-      // Ouvre l'app tout de suite sur mobile ; si elle n'est pas installée, la page reste.
-      window.location.href = deepLink;
-    }
-  }, [deepLink]);
+  // Lot 1 de l'audit du site (12/12/2026, C27) : plus d'ouverture automatique de jovial:// (erreur
+  // « adresse invalide » quand l'appli n'est pas installée). Les liens universels (AASA,
+  // assetlinks) ouvrent déjà l'appli quand elle est là ; sinon le bouton reste disponible.
 
   return (
     <main

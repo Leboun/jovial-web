@@ -39,16 +39,18 @@ type EventRow = {
   id: number; title: string | null; description: string | null; starts_at: string | null; ends_at: string | null;
   cover_url: string | null; ticketing_enabled: boolean | null; ticket_price_cents: number | null;
   event_address: string | null; event_city: string | null; event_postcode: string | null; event_lat: number | null; event_lng: number | null;
-  venues: { id: number; name: string | null; address: string | null; postcode: string | null; city: string | null; lat: number | null; lng: number | null } | null;
+  venues: { id: number; name: string | null; address: string | null; postcode: string | null; city: string | null; lat: number | null; lng: number | null; is_public_listing: boolean | null } | null;
 };
 
 export async function eventJsonLd(rawId: string | undefined): Promise<Record<string, unknown> | null> {
   if (!isId(rawId)) return null;
   const e = (await publicSelect<EventRow>(
     "events",
-    `id=eq.${rawId}&is_published=eq.true&select=id,title,description,starts_at,ends_at,cover_url,ticketing_enabled,ticket_price_cents,event_address,event_city,event_postcode,event_lat,event_lng,venues(id,name,address,postcode,city,lat,lng)&limit=1`,
+    `id=eq.${rawId}&is_published=eq.true&select=id,title,description,starts_at,ends_at,cover_url,ticketing_enabled,ticket_price_cents,event_address,event_city,event_postcode,event_lat,event_lng,venues(id,name,address,postcode,city,lat,lng,is_public_listing)&limit=1`,
   ))?.[0];
   if (!e?.title || !e.starts_at) return null;
+  // Lot 1 de l'audit du site (C1) : pas de données structurées pour une fiche non publique.
+  if (e.venues?.is_public_listing !== true) return null;
   const v = e.venues;
   const url = `${BASE}/e/${e.id}`;
   return {
@@ -79,16 +81,16 @@ export async function eventJsonLd(rawId: string | undefined): Promise<Record<str
 type VenueRow = {
   id: number; name: string | null; description: string | null; address: string | null; postcode: string | null; city: string | null;
   lat: number | null; lng: number | null; cover_url: string | null; logo_url: string | null; website_url: string | null;
-  instagram_url: string | null;
+  instagram_url: string | null; is_public_listing: boolean | null;
 };
 
 export async function venueJsonLd(rawId: string | undefined): Promise<Record<string, unknown> | null> {
   if (!isId(rawId)) return null;
   const v = (await publicSelect<VenueRow>(
     "venues",
-    `id=eq.${rawId}&select=id,name,description,address,postcode,city,lat,lng,cover_url,logo_url,website_url,instagram_url&limit=1`,
+    `id=eq.${rawId}&select=id,name,description,address,postcode,city,lat,lng,cover_url,logo_url,website_url,instagram_url,is_public_listing&limit=1`,
   ))?.[0];
-  if (!v?.name) return null;
+  if (!v?.name || v.is_public_listing !== true) return null;
   const sameAs = [v.website_url, v.instagram_url].filter((u): u is string => !!u && /^https?:\/\//.test(u) && !/getjovial\.fr/i.test(u));
   return {
     "@context": "https://schema.org",
@@ -118,10 +120,11 @@ export const organizationJsonLd = {
 export async function sitemapEntries(): Promise<{ venues: { id: number; updated_at: string | null }[]; events: { id: number; updated_at: string | null }[] }> {
   const today = new Date().toISOString().slice(0, 10);
   const [venues, events] = await Promise.all([
-    // Audit 04/12/2026 : seulement les fiches actives (plus de fiches de test retirées/suspendues),
-    // et pas Le Break (64, compte de démonstration).
-    publicSelect<{ id: number; updated_at: string | null }>("venues", "select=id,updated_at&moderation_status=eq.active&is_active=eq.true&id=neq.64&order=id"),
-    publicSelect<{ id: number; updated_at: string | null }>("events", `select=id,updated_at&is_published=eq.true&starts_at=gte.${today}&order=starts_at`),
+    // Audit 04/12/2026 : seulement les fiches actives, et pas Le Break (64, compte de démonstration).
+    // Audit du site 12/12/2026 (lot 1, C1) : seulement les fiches cochées « fiche publique »
+    // par l'admin, et seulement les événements de ces fiches (avant : ceux du Break passaient).
+    publicSelect<{ id: number; updated_at: string | null }>("venues", "select=id,updated_at&is_public_listing=eq.true&moderation_status=eq.active&is_active=eq.true&id=neq.64&order=id"),
+    publicSelect<{ id: number; updated_at: string | null }>("events", `select=id,updated_at,venues!inner(id)&venues.is_public_listing=eq.true&venues.moderation_status=eq.active&venues.is_active=eq.true&venues.id=neq.64&is_published=eq.true&starts_at=gte.${today}&order=starts_at`),
   ]);
   return { venues: venues ?? [], events: events ?? [] };
 }

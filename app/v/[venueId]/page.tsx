@@ -10,7 +10,7 @@ type VenuePreview = { name: string | null; city: string | null; cover_url: strin
 
 // QR JOVIAL D'UN LIEU : getjovial.fr/v/<id> (imprimé par l'établissement, kit de
 // communication Jovial Pro). Scanné avec l'appareil photo du téléphone :
-//   • l'app est installée → on l'ouvre sur la validation de présence (jovial://v/<id>) ;
+//   • l'app est installée → le lien universel l'ouvre sur la validation de présence ;
 //   • sinon → la page reste affichée : boutons de téléchargement.
 // Un seul QR sert donc à la fois au téléchargement ET à la validation de présence.
 export default function VenueQrPage() {
@@ -35,14 +35,9 @@ export default function VenueQrPage() {
       .then((rows) => setVenue(rows?.[0] ?? null));
   }, [valid, venueId]);
 
-  useEffect(() => {
-    if (!deepLink) return;
-    // On attend d'avoir lu la clé (si elle est dans l'adresse) avant d'ouvrir l'appli.
-    if (/[?&]k=/.test(window.location.search) && !key) return;
-    const isMobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
-    // Ouvre l'app tout de suite sur mobile ; si elle n'est pas installée, la page reste affichée.
-    if (isMobile) window.location.href = deepLink;
-  }, [deepLink]);
+  // Lot 1 de l'audit du site (12/12/2026, C27) : plus d'ouverture automatique de jovial:// (erreur
+  // « adresse invalide » quand l'appli n'est pas installée). Les liens universels (AASA,
+  // assetlinks) ouvrent déjà l'appli quand elle est là ; sinon le bouton reste disponible.
 
   const btn: CSSProperties = {
     display: "block",

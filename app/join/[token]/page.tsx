@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
 // Page relais d'invitation de club : getjovial.fr/join/<token>
-// Sur mobile → tente d'ouvrir l'app (schéma jovial://) qui résout le token et fait rejoindre.
+// Sur mobile avec l'appli → le lien universel l'ouvre ; elle résout le token et fait rejoindre.
 // Sinon → bouton « Ouvrir dans l'app » + retour vers le site.
 export default function JoinClubPage() {
   const params = useParams();
@@ -13,14 +12,9 @@ export default function JoinClubPage() {
   const token = Array.isArray(raw) ? raw[0] : (raw as string | undefined);
   const deepLink = token ? `jovial://groups/join?token=${encodeURIComponent(token)}` : null;
 
-  useEffect(() => {
-    if (!deepLink) return;
-    const isMobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
-    if (isMobile) {
-      // Ouvre l'app tout de suite sur mobile ; si elle n'est pas installée, la page reste affichée.
-      window.location.href = deepLink;
-    }
-  }, [deepLink]);
+  // Lot 1 de l'audit du site (12/12/2026, C27) : plus d'ouverture automatique de jovial:// (erreur
+  // « adresse invalide » quand l'appli n'est pas installée). Les liens universels (AASA,
+  // assetlinks) ouvrent déjà l'appli quand elle est là ; sinon le bouton reste disponible.
 
   return (
     <main

@@ -8,7 +8,7 @@ import { publicSelect, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabasePub
 // PAGE RELAIS D'UN PARTAGE (audit nov. 2026) : getjovial.fr/e/<id> (événement),
 // /l/<id> (lieu), /c/<id> (club). Avant, partager depuis l'appli envoyait un texte sans
 // lien, ou un lien vers le téléchargement : l'ami ne retrouvait jamais l'événement.
-//   • Sur téléphone avec l'appli → elle s'ouvre directement au bon endroit (jovial://…).
+//   • Sur téléphone avec l'appli → le lien universel l'ouvre directement au bon endroit.
 //   • Sinon → aperçu (photo, titre, date, lieu) + boutons de téléchargement.
 
 export type ShareKind = "event" | "venue" | "club" | "outing";
@@ -85,12 +85,9 @@ export default function ShareRelay({ kind, rawId }: { kind: ShareKind; rawId: st
     loadPreview(kind, rawId).then((p) => { setPreview(p); setLoaded(true); });
   }, [kind, rawId, valid]);
 
-  useEffect(() => {
-    if (!deepLink) return;
-    const isMobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent);
-    // Sur mobile on tente d'ouvrir l'appli ; si elle n'est pas installée, la page reste affichée.
-    if (isMobile) window.location.href = deepLink;
-  }, [deepLink]);
+  // Lot 1 de l'audit du site (12/12/2026, C27) : plus d'ouverture automatique de jovial:// (erreur
+  // « adresse invalide » quand l'appli n'est pas installée). Les liens universels (AASA,
+  // assetlinks) ouvrent déjà l'appli quand elle est là ; sinon le bouton reste disponible.
 
   const btn: CSSProperties = {
     display: "block",

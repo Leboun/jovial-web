@@ -7,7 +7,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, publicSelect } from "@/lib/supabasePub
 // Données publiques uniquement (clé anon + règles RLS / fonction dédiée pour les sorties).
 
 export type ShareKind = "event" | "venue" | "club" | "outing" | "user";
-type Preview = { title: string; description: string; image: string | null };
+// indexable : la fiche (ou le lieu de l'événement) est cochée « fiche publique » (venues.is_public_listing).
+type Preview = { title: string; description: string; image: string | null; indexable?: boolean };
 
 const FALLBACK_IMAGE = "/opengraph-image";
 
@@ -40,24 +41,26 @@ async function rpc<T>(fn: string, body: Record<string, unknown>): Promise<T[] | 
 
 async function loadPreview(kind: ShareKind, id: string): Promise<Preview | null> {
   if (kind === "event") {
-    const r = (await publicSelect<{ title: string | null; starts_at: string | null; cover_url: string | null; venues: { name: string | null; city: string | null } | null }>(
-      "events", `id=eq.${id}&select=title,starts_at,cover_url,venues(name,city)&limit=1`))?.[0];
+    const r = (await publicSelect<{ title: string | null; starts_at: string | null; cover_url: string | null; venues: { name: string | null; city: string | null; is_public_listing: boolean | null } | null }>(
+      "events", `id=eq.${id}&select=title,starts_at,cover_url,venues(name,city,is_public_listing)&limit=1`))?.[0];
     if (!r) return null;
     const where = [r.venues?.name, r.venues?.city].filter(Boolean).join(", ");
     return {
       title: r.title ?? "Un événement",
       description: [frDate(r.starts_at), where].filter(Boolean).join(" · ") + " — Ouvre-le dans Jovial pour voir qui y va.",
       image: r.cover_url,
+      indexable: r.venues?.is_public_listing === true,
     };
   }
   if (kind === "venue") {
-    const r = (await publicSelect<{ name: string | null; city: string | null; description: string | null; cover_url: string | null; logo_url: string | null }>(
-      "venues", `id=eq.${id}&select=name,city,description,cover_url,logo_url&limit=1`))?.[0];
+    const r = (await publicSelect<{ name: string | null; city: string | null; description: string | null; cover_url: string | null; logo_url: string | null; is_public_listing: boolean | null }>(
+      "venues", `id=eq.${id}&select=name,city,description,cover_url,logo_url,is_public_listing&limit=1`))?.[0];
     if (!r) return null;
     return {
       title: [r.name ?? "Un lieu", r.city].filter(Boolean).join(" · "),
       description: (r.description?.trim() || "Activités, événements et bons plans") + " — à découvrir sur Jovial.",
       image: r.cover_url || r.logo_url,
+      indexable: r.is_public_listing === true,
     };
   }
   if (kind === "club") {
@@ -96,13 +99,16 @@ const PATH: Record<ShareKind, string> = { event: "e", venue: "l", club: "c", out
 export async function shareMetadata(kind: ShareKind, rawId: string | undefined, path?: string): Promise<Metadata> {
   const id = kind === "user" ? (rawId && /^[0-9a-f-]{36}$/i.test(rawId) ? rawId : undefined) : (isId(rawId) ? rawId : undefined);
   const p = id ? await loadPreview(kind, id) : null;
-  const url = `/${path ?? PATH[kind]}/${rawId ?? ""}`;
+  // QR d'un lieu (/v) : même contenu que la fiche /l → canonical vers /l (audit du site, C5).
+  const url = path === "v" && id ? `/l/${id}` : `/${path ?? PATH[kind]}/${rawId ?? ""}`;
   const title = p?.title ?? "Jovial — Découvre les sorties près de toi";
   const description = p?.description ?? "Concerts, activités, tournois et sorties entre amis près de chez toi. Télécharge Jovial gratuitement.";
   const images = [{ url: p?.image || FALLBACK_IMAGE, alt: title }];
   // Audit 04/12/2026 : profils, sorties et clubs = pages personnelles (prénom, photo) → pas
-  // dans Google. Le Break (fiche de démonstration, id 64) non plus.
-  const noindex = kind === "user" || kind === "outing" || kind === "club" || (kind === "venue" && id === "64");
+  // dans Google. Audit du site 12/12/2026 (lot 1, C1 et C5) : lieux et événements seulement si
+  // la fiche est cochée « fiche publique » (fiches de test, Le Break et ses événements exclus) ;
+  // jamais la page QR /v (doublon de /l).
+  const noindex = kind === "user" || kind === "outing" || kind === "club" || path === "v" || !p?.indexable;
   return {
     title,
     description,
@@ -111,4 +117,15 @@ export async function shareMetadata(kind: ShareKind, rawId: string | undefined, 
     openGraph: { title, description, url, siteName: "Jovial", locale: "fr_FR", type: kind === "event" ? "article" : "website", images },
     twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
   };
+}
+
+/**
+ * Lot 1 de l'audit du site (C4) : la ligne existe-t-elle ? false seulement si la base a répondu
+ * « aucune ligne » (ou identifiant mal formé) → vraie page 404. En cas d'erreur réseau, on
+ * garde la page (true) plutôt que d'afficher une 404 à tort.
+ */
+export async function shareExists(kind: "event" | "venue", rawId: string | undefined): Promise<boolean> {
+  if (!isId(rawId)) return false;
+  const rows = await publicSelect<{ id: number }>(kind === "event" ? "events" : "venues", `id=eq.${rawId}&select=id&limit=1`);
+  return rows === null ? true : rows.length > 0;
 }
