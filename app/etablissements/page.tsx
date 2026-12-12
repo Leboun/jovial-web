@@ -30,6 +30,17 @@ function offerSignupHref(offer: "visibilite" | "rayonnement" | "pro") {
   return `https://pro.getjovial.fr/establishment/signup?offer=${offer}&interval=year&next=${encodeURIComponent(next)}`;
 }
 
+// Audit du site, lot 2 (12/12/2026, C10) : ce qui est commun aux 3 offres est dit une seule
+// fois au-dessus de la grille ; chaque carte ne liste plus que ce qu'elle ajoute.
+const includedInAll = [
+  "Fiche complète (photos, horaires, réseaux sociaux)",
+  "Sur la carte et dans les recherches Jovial",
+  "Réservations et billetterie : vente, contrôle des billets, remboursements",
+  "Bons plans pour remplir tes heures creuses",
+  PREMIUM_ENABLED ? "Avantage pour les membres Jovial+ (ta clé pour rester sur la carte)" : "Avantage pour les utilisateurs Jovial (ta clé pour rester sur la carte)",
+  "Kit de communication",
+];
+
 const plans = [
   {
     name: "Offre Visibilité",
@@ -43,16 +54,9 @@ const plans = [
     color: "border-[#EAD2A6]",
     popular: false,
     features: [
-      "Fiche établissement complète (photos, horaires, réseaux sociaux)",
-      "Apparition sur la carte interactive et les recherches Jovial",
+      "Le socle commun à toutes les offres (ci-dessus)",
       "3 tags d'activités mis en avant",
       "4 événements par an dans l'agenda Jovial",
-      "Gestion des réservations sur Jovial Pro",
-      "Billetterie d'événements : vente, contrôle des billets et remboursements",
-      PREMIUM_ENABLED
-        ? "Avantages exclusifs pour les membres Jovial+ (ta clé pour rester visible sur la carte)"
-        : "Avantages exclusifs pour les utilisateurs Jovial (ta clé pour rester visible sur la carte)",
-      "Kit de communication inclus",
     ],
     cta: "Choisir Visibilité",
     ctaHref: offerSignupHref("visibilite"),
@@ -67,21 +71,20 @@ const plans = [
     monthly: "ou 49,99 € HT / mois, sans engagement",
     saving: "Tu économises 18 %",
     desc: "Pour animer régulièrement ton établissement, engager ta communauté et gagner en visibilité locale.",
-    color: "border-[#2B4E93]",
+    color: "border-[#EF6731]",
     popular: true,
     features: [
       "Tout ce qui est inclus dans Visibilité",
       "Événements illimités dans l'agenda Jovial",
-      "Rappels automatiques J-1 et H-1 (réservations & événements)",
-      "Billetterie d'événements : vente, contrôle des billets et remboursements",
+      "Rappels automatiques J-1 et H-1 (réservations et événements)",
       "Accès et animation du Club Jovial",
       "2 semaines par an dans la Sélection Jovial (carrousel de la page d'accueil)",
       "1 Coup de projecteur par an (24 h en tête d'Explore dans ta zone)",
-      "Kit de communication inclus",
     ],
     cta: "Choisir Rayonnement",
     ctaHref: offerSignupHref("rayonnement"),
-    ctaStyle: "bg-[#2B4E93] text-white hover:bg-[#1e3a70]",
+    // Audit du site, lot 2 (C11) : orange = offre recommandée (règle de la charte).
+    ctaStyle: "btn-orange",
   },
   {
     name: "Offre Pro",
@@ -96,8 +99,6 @@ const plans = [
     popular: false,
     features: [
       "Tout ce qui est inclus dans Rayonnement",
-      "Événements illimités + rappels automatiques J-1 et H-1",
-      "Billetterie d'événements : vente, contrôle des billets et remboursements",
       "Club Jovial avec administration complète",
       "6 semaines par an dans la Sélection Jovial (carrousel de la page d'accueil)",
       "1 Coup de projecteur par mois (24 h en tête d'Explore dans ta zone)",
@@ -106,7 +107,7 @@ const plans = [
     ],
     cta: "Choisir Pro",
     ctaHref: offerSignupHref("pro"),
-    ctaStyle: "btn-orange",
+    ctaStyle: "border border-[#2B4E93] text-[#2B4E93] hover:bg-[#2B4E93] hover:text-white",
   },
 ];
 
@@ -133,8 +134,7 @@ export default function EtablissementsPage() {
     <>
       {/* Hero */}
       <section className="relative jovial-block text-white pt-40 pb-20 px-6 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#5CB6AC] rounded-full blur-[110px] opacity-25 -translate-y-1/3 translate-x-1/4" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#2B4E93] rounded-full blur-[100px] opacity-30 translate-y-1/2 -translate-x-1/4" />
+        {/* Audit du site, lot 2 (C17) : cercles flous de 100 à 110 px retirés (calcul lourd sur mobile). */}
 
         <div className="absolute top-20 right-6 z-10 hidden sm:block xl:hidden">
           <a
@@ -245,8 +245,8 @@ export default function EtablissementsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <FlipCard
               icon="📍"
-              title="Visible sur la carte dès l'inscription"
-              desc="Un utilisateur ouvre Jovial pour trouver quelque chose à faire près de chez lui — ton établissement apparaît sur sa carte, sans qu'il ait à te chercher."
+              title="Sur la carte dès ton avantage membres créé"
+              desc="Crée ton avantage pour les utilisateurs Jovial (une partie offerte, une réduction…) et ton établissement apparaît sur la carte de ceux qui cherchent quoi faire près de chez eux, sans qu'ils aient à te chercher."
               accent="#2B4E93"
             />
             <FlipCard
@@ -405,6 +405,18 @@ export default function EtablissementsPage() {
             </p>
           </div>
 
+          <div className="mb-10 bg-white border-2 border-[#EAD2A6] rounded-2xl px-6 py-5 max-w-4xl mx-auto">
+            <p className="font-bold text-[#242D41] mb-3 text-center">Inclus dans toutes les offres</p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+              {includedInAll.map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm text-gray-700">
+                  <Check size={15} className="shrink-0 mt-0.5 text-green-600" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
             {plans.map((plan) => (
               <div
@@ -413,10 +425,10 @@ export default function EtablissementsPage() {
               >
                 {plan.badge && (
                   <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 text-white text-xs font-bold px-4 py-1 rounded-full flex items-center gap-1"
-                    style={{ backgroundColor: plan.name === "Offre Pro" ? "#5CB6AC" : "#2B4E93" }}
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1 rounded-full flex items-center gap-1 whitespace-nowrap"
+                    style={plan.popular ? { backgroundColor: "#EF6731", color: "#242D41" } : { backgroundColor: "#5CB6AC", color: "#fff" }}
                   >
-                    {plan.name === "Offre Pro" ? "✦" : "★"} {plan.badge}
+                    {plan.popular ? "★" : "✦"} {plan.badge}
                   </div>
                 )}
                 <div className="mb-6">
@@ -440,9 +452,9 @@ export default function EtablissementsPage() {
                     <li key={f} className="flex items-start gap-3 text-sm">
                       <Check
                         size={15}
-                        className={`shrink-0 mt-0.5 ${i === 0 && plan.name !== "Offre Visibilité" ? "text-gray-400" : "text-green-500"}`}
+                        className={`shrink-0 mt-0.5 ${i === 0 ? "text-gray-400" : "text-green-500"}`}
                       />
-                      <span className={`${i === 0 && plan.name !== "Offre Visibilité" ? "text-gray-400" : "text-gray-700"}`}>
+                      <span className={`${i === 0 ? "text-gray-400" : "text-gray-700"}`}>
                         {f}
                       </span>
                     </li>

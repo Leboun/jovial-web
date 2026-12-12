@@ -5,14 +5,20 @@ import LoopingVideos from "@/components/LoopingVideos";
 import ScrollingBanner from "@/components/ScrollingBanner";
 import Link from "next/link";
 import { MapPin, Clock, CreditCard, QrCode, Ticket, Users } from "lucide-react";
+import type { Metadata } from "next";
 import { PREMIUM_ENABLED } from "@/lib/features";
 
-const steps = [
-  { number: "01", title: "Télécharge l'app", desc: "Disponible sur App Store et Google Play, gratuitement." },
-  { number: "02", title: "Crée ton profil", desc: "Choisis ton pseudo, ajoute tes amis et configure tes préférences." },
-  { number: "03", title: "Explore autour de toi", desc: "La carte s'anime avec les établissements ouverts autour de toi, leurs activités et événements." },
-  { number: "04", title: "Profite du moment", desc: "Partage tes bons plans, découvre de nouveaux lieux, vis l'instant." },
-];
+// Audit du site, lot 2 (12/12/2026, C12) : le titre de l'onglet et de Google dit ce qu'est
+// Jovial (une appli) et où (Bretagne). Canonical de l'accueil (C8).
+const HOME_TITLE = "Jovial — l'appli des sorties et activités près de chez toi en Bretagne";
+const HOME_DESCRIPTION = "Jovial, l'appli gratuite des sorties près de chez toi en Bretagne : activités, ateliers, concerts, tournois et bons plans, à réserver en deux clics.";
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://www.getjovial.fr", siteName: "Jovial", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION },
+};
 
 /** Mockup iPhone — SVG frame sur screenshot (aucun clip CSS sur l'image) */
 function PhoneMockup({ src, alt }: { src: string; alt: string }) {
@@ -69,7 +75,7 @@ export default function HomePage() {
 
           {/* Sous-titre */}
           <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-xl">
-            Sortir, jouer, se retrouver : concerts, comedy clubs, tournois, activités, événements… tout ce qui t&apos;attend près de chez toi, à réserver en deux clics.
+            <strong className="text-white font-bold">Jovial, l&apos;appli gratuite des sorties près de chez toi en Bretagne</strong> : activités, ateliers, concerts, tournois et bons plans, à réserver en deux clics.
           </p>
 
           {/* Boutons téléchargement */}

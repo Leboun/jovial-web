@@ -49,7 +49,7 @@ const plans = [
     price: "90 €",
     period: "HT / an",
     desc: "Pour te faire repérer sur la carte, rythmer ta saison et fédérer tes membres et bénévoles.",
-    color: "border-[#2B4E93]",
+    color: "border-[#EF6731]",
     popular: true,
     features: [
       "Tout ce qui est inclus dans Découverte",
@@ -59,7 +59,8 @@ const plans = [
     ],
     cta: "Choisir Active",
     ctaHref: "https://pro.getjovial.fr/establishment/asso/offers",
-    ctaStyle: "bg-[#2B4E93] text-white hover:bg-[#1e3a70]",
+    // Audit du site, lot 2 (C11) : orange = offre recommandée (règle de la charte).
+    ctaStyle: "btn-orange",
   },
   {
     name: "Asso Rayonnement",
@@ -78,7 +79,7 @@ const plans = [
     ],
     cta: "Choisir Rayonnement",
     ctaHref: "https://pro.getjovial.fr/establishment/asso/offers",
-    ctaStyle: "btn-orange",
+    ctaStyle: "border border-[#2B4E93] text-[#2B4E93] hover:bg-[#2B4E93] hover:text-white",
   },
 ];
 
@@ -105,8 +106,7 @@ export default function AssociationsPage() {
     <>
       {/* Hero */}
       <section className="relative jovial-block text-white pt-40 pb-20 px-6 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#5CB6AC] rounded-full blur-[110px] opacity-25 -translate-y-1/3 translate-x-1/4" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#011A5C] rounded-full blur-[100px] opacity-30 translate-y-1/2 -translate-x-1/4" />
+        {/* Audit du site, lot 2 (C17) : cercles flous de 100 à 110 px retirés (calcul lourd sur mobile). */}
 
         <div className="absolute top-20 right-6 z-10 hidden sm:block xl:hidden">
           <a
@@ -262,10 +262,10 @@ export default function AssociationsPage() {
               >
                 {plan.badge && (
                   <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 text-white text-xs font-bold px-4 py-1 rounded-full flex items-center gap-1"
-                    style={{ backgroundColor: plan.name === "Asso Rayonnement" ? "#5CB6AC" : "#2B4E93" }}
+                    className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold px-4 py-1 rounded-full flex items-center gap-1 whitespace-nowrap"
+                    style={plan.popular ? { backgroundColor: "#EF6731", color: "#242D41" } : { backgroundColor: "#5CB6AC", color: "#fff" }}
                   >
-                    {plan.name === "Asso Rayonnement" ? "✦" : "★"} {plan.badge}
+                    {plan.popular ? "★" : "✦"} {plan.badge}
                   </div>
                 )}
                 <div className="mb-6">

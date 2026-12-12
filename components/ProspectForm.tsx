@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { SUPABASE_URL } from "@/lib/supabasePublic";
 
 // FORMULAIRE PROSPECTS (module prospects, lot A, nov. 2026) : « Tu gères un lieu ? ».
@@ -69,6 +70,8 @@ export default function ProspectForm({ variant = "venue" }: { variant?: "venue" 
       if (res.ok) {
         // Audit 04/12/2026 : le prénom ne passe plus dans l'URL (historique, journaux) : il est
         // gardé le temps de l'onglet pour dire « Merci Prénom ! ».
+        // Audit du site, lot 2 (C36) : demande de démo envoyée (sans donnée personnelle).
+        track("demo_sent", { page: window.location.pathname, type: asso ? "asso" : "lieu" });
         try { sessionStorage.setItem("jovial_lead_first", payload.firstName.trim().split(/\s+/)[0] ?? ""); } catch {}
         const q = new URLSearchParams();
         if (asso) q.set("t", "asso");

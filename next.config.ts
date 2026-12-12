@@ -21,12 +21,12 @@ const CSP = [
   // Images et données publiques des lieux/événements (Supabase : stockage + lecture REST).
   "img-src 'self' data: blob: https://luwspwiibxzzjvbtklbo.supabase.co",
   "font-src 'self'",
-  "connect-src 'self' https://formspree.io https://vitals.vercel-insights.com https://luwspwiibxzzjvbtklbo.supabase.co",
+  "connect-src 'self' https://vitals.vercel-insights.com https://luwspwiibxzzjvbtklbo.supabase.co",
   "frame-ancestors 'none'", // anti-clickjacking (personne ne peut mettre le site dans une iframe)
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://formspree.io",
+  "form-action 'self'",
   "manifest-src 'self'",
   "upgrade-insecure-requests",
 ].join("; ");

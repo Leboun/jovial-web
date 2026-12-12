@@ -5,6 +5,7 @@ import "./globals.css";
 import "./jovial-theme.css"; // charte appli (27/11/2026), chargée après globals.css
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ClickTracking from "@/components/ClickTracking";
 import { JsonLd, organizationJsonLd } from "@/lib/structuredData";
 
 // 27/11/2026 : mêmes polices que l'appli (Catamaran pour le texte, Bangers pour les grands titres).
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <Footer />
         <Analytics />
+        <ClickTracking />
       </body>
     </html>
   );
