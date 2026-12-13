@@ -86,8 +86,10 @@ async function loadPreview(kind: ShareKind, id: string): Promise<Preview | null>
     };
   }
   // user : prénom seulement (profils publics), jamais de nom de famille
-  const r = (await publicSelect<{ firstname: string | null; handle: string | null; avatar_url: string | null }>(
-    "profiles", `user_id=eq.${id}&select=firstname,handle,avatar_url&limit=1`))?.[0];
+  // Audit complet de l'appli (lot 1, 13/12/2026) : la table des profils n'est plus lisible sans
+  // compte ; une fonction renvoie seulement prénom, pseudo et photo du profil partagé.
+  const r = (await rpc<{ firstname: string | null; handle: string | null; avatar_url: string | null }>(
+    "public_profile_card", { p_user: id }))?.[0];
   if (!r) return null;
   const name = r.firstname || (r.handle ? `@${r.handle}` : "Un ami");
   return { title: `${name} t'invite sur Jovial`, description: "Suis ses sorties, rejoins sa bande et découvre ce qui se passe près de chez toi.", image: r.avatar_url };
