@@ -251,7 +251,7 @@ export default function AssociationsPage() {
             </h2>
             <p className="text-gray-600">Commence gratuitement, passe à une offre supérieure quand tu veux.</p>
             <p className="text-[#2F7D73] font-bold mt-2">Asso Active et Rayonnement offertes jusqu&apos;au 30 juin 2027 : rien n&apos;est débité avant le 1er juillet.</p>
-            <p className="text-gray-600 text-sm mt-2">Billets payants : 5 % TTC de commission par billet vendu, prélevée automatiquement. Billets gratuits : 0 €.</p>
+            <p className="text-gray-600 text-sm mt-2">Billets payants : 5 % TTC de commission par billet vendu, prélevée automatiquement, plus les frais bancaires de Stripe (environ 1,5 % + 0,25 € par paiement). Billets gratuits : 0 €.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
@@ -336,7 +336,12 @@ export default function AssociationsPage() {
               },
               {
                 q: "Comment fonctionne la billetterie pour un loto, un concert ou un repas ?",
-                a: "Depuis ton espace, tu crées un événement et tu ajoutes des billets — gratuits (pour gérer ta jauge et les inscriptions) ou payants (encaissés en ligne). Chaque billet a un QR code que tu scannes à l'entrée depuis ton téléphone. Pour les billets payants, tu reçois l'argent sur le compte de l'association.",
+                a: "Depuis ton espace, tu crées un événement et tu ajoutes des billets — gratuits (pour gérer ta jauge et les inscriptions) ou payants (encaissés en ligne). Chaque billet a un QR code que tu scannes à l'entrée depuis ton téléphone. Pour les billets payants, tu reçois l'argent sur le compte de l'association (5 % TTC de commission Jovial et environ 1,5 % + 0,25 € de frais bancaires Stripe par paiement).",
+              },
+              {
+                // Audit complet de l'appli, lot 2 (14/12/2026, décision 3) : Jovial vient en complément.
+                q: "J'utilise déjà HelloAsso (ou une autre billetterie) : je dois changer ?",
+                a: "Non. Jovial vient en complément : il fait connaître ton association et tes événements aux gens du coin, sur la carte de l'appli. Avec l'offre gratuite Asso Découverte, tu peux coller le lien de ta billetterie actuelle sur ton événement : un bouton « Prendre ma place » l'ouvre directement. Tu peux aussi utiliser la billetterie Jovial quand tu veux.",
               },
               {
                 q: "Quelle est la différence avec une inscription établissement ?",
