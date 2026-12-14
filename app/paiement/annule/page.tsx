@@ -1,6 +1,8 @@
 // Page d'atterrissage quand le PAIEMENT est abandonné (Stripe Checkout annulé) :
 // réservation (reste enregistrée, payable plus tard) OU billet (?type=ticket&event=<id>,
 // la place n'est pas décomptée — l'achat peut être relancé depuis la fiche événement).
+import AppReturn from "@/components/AppReturn";
+
 export const metadata = {
   title: "Paiement annulé — Jovial",
   robots: { index: false, follow: false },
@@ -18,6 +20,7 @@ export default async function PaiementAnnule({
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-[#FFF7EA] px-6">
+      <AppReturn status="annule" />
       <div className="max-w-md w-full bg-[#FFF7EA] rounded-3xl border border-[#EAD2A6] shadow-sm p-8 text-center">
         <div className="text-5xl mb-4">💳</div>
         <h1 className="text-2xl font-black text-[#242D41] mb-3">Paiement annulé</h1>
