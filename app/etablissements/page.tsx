@@ -1,5 +1,6 @@
 ﻿import { Check, CreditCard, Percent, QrCode, RefreshCcw, Tag } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import ProspectForm from "@/components/ProspectForm";
 import StickyDemoBar from "@/components/StickyDemoBar";
 import EligibilityCheck from "@/components/EligibilityCheck";
@@ -162,7 +163,7 @@ export default function EtablissementsPage() {
           </a>
         </div>
 
-        <div className="max-w-5xl mx-auto relative flex flex-col lg:flex-row items-center gap-10">
+        <div className="max-w-6xl mx-auto relative flex flex-col lg:flex-row items-center gap-10 xl:gap-14">
           <div className="w-full lg:flex-1 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-white/20">
               🏪 Pour les établissements
@@ -206,8 +207,34 @@ export default function EtablissementsPage() {
             </a>
           </div>
 
-          {/* Mascotte (desktop) : Jovi aux couleurs inversées + éléments cartoon — 05/12/2026 */}
-          <JoviHero />
+          {/* Audit du site, lot 3 (14/12/2026, C13, choix 1a d'Esteban) : une vraie capture du back-office,
+              sur la fiche de démonstration du Break (recadrée : ni favoris du navigateur, ni bloc-notes).
+              Jovi reste présent sur le fond bleu, en plus petit (desktop). À remplacer par la vidéo de 60 s. */}
+          <figure className="relative w-full lg:w-[420px] xl:w-[500px] shrink-0">
+            <div className="rounded-2xl border-2 border-[#242D41] bg-white shadow-[6px_6px_0_#242D41] overflow-hidden">
+              <div className="flex items-center gap-1.5 px-3 py-2 bg-[#FFE8BF] border-b-2 border-[#242D41]" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EF6731]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#5CB6AC]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2B4E93]" />
+                <span className="ml-2 text-[11px] font-semibold text-[#242D41]/70">pro.getjovial.fr</span>
+              </div>
+              <Image
+                src="/backoffice-le-break.jpg"
+                alt="Tableau de bord Jovial Pro : prochain événement, rappel de contrôle des billets, ventes et réservations à venir"
+                width={1062}
+                height={460}
+                sizes="(min-width: 1280px) 500px, (min-width: 1024px) 420px, 100vw"
+                priority
+                className="w-full h-auto"
+              />
+            </div>
+            <figcaption className="mt-3 text-center lg:text-left text-white/75 text-sm">
+              Ton espace Jovial Pro (ici, la fiche de démonstration du Break).
+            </figcaption>
+            <div className="hidden lg:block absolute -top-28 -right-8">
+              <JoviHero width={130} />
+            </div>
+          </figure>
         </div>
       </section>
 
