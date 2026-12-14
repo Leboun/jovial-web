@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import ProspectForm from "@/components/ProspectForm";
 import StickyDemoBar from "@/components/StickyDemoBar";
 import EligibilityCheck from "@/components/EligibilityCheck";
+import FeeSimulator from "@/components/FeeSimulator";
+import VenueTypeTabs from "@/components/VenueTypeTabs";
 import FlipCard from "@/components/FlipCard";
 import JoviHero from "@/components/JoviHero";
 import LoopingVideos from "@/components/LoopingVideos";
@@ -111,6 +113,21 @@ const plans = [
   },
 ];
 
+// Audit du site, lot 3 (14/12/2026) : bande de confiance (faits réels seulement).
+const trustItems = [
+  { icon: "🏅", title: "-30 % la 1re année pour les 30 premiers lieux", desc: "Offre fondateur en annuel, automatique, sans code. Puis -20 % du 31e au 100e." },
+  { icon: "📲", title: "2 applis publiées", desc: "Sur l'App Store et Google Play." },
+  { icon: "🎁", title: "0 € jusqu'au 30/06/2027", desc: "Pour toutes les offres. Rien n'est débité avant le 1er juillet." },
+  { icon: "🤝", title: "On configure ta fiche avec toi", desc: "Avec un kit de communication pour faire savoir que tu es sur Jovial." },
+];
+
+// Audit du site, lot 3 (14/12/2026) : comment ça marche.
+const steps = [
+  { title: "Crée ton compte", desc: "Choisis ton offre : rien n'est débité avant le 1er juillet 2027, et tu peux en changer d'ici là." },
+  { title: "Remplis ta fiche et ton avantage membres", desc: "Photos, horaires, activités, et un petit avantage pour les membres : c'est lui qui te fait apparaître sur la carte. On peut le faire avec toi." },
+  { title: "Publie, vends, scanne", desc: "Ton premier événement, tes billets et le scanner intégré à Jovial Pro le jour J. Ton kit (affiche, QR, visuels) est prêt." },
+];
+
 const paymentFeatures = [
   {
     icon: CreditCard,
@@ -155,27 +172,35 @@ export default function EtablissementsPage() {
               🎁 Gratuit jusqu&apos;au 30 juin 2027 inclus
               <span className="font-semibold text-[#242D41]/70">· rien n&apos;est débité avant le 1er juillet</span>
             </div>
+            {/* Audit du site, lot 3 (14/12/2026, C13) : ce que c'est, combien ça coûte et 2 actions,
+                sans citer de région (Jovial est une appli nationale). */}
             <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.02] mb-6">
-              Ton établissement mérite{" "}
-              <span className="text-[#8FD9CF]">d&apos;être découvert.</span>
+              Remplis ton lieu avec ceux qui{" "}
+              <span className="text-[#8FD9CF]">cherchent quoi faire.</span>
             </h1>
-            <p className="text-white/75 text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
-              Bar, librairie, atelier, salle de jeux, resto ou tiers-lieu : Jovial te met sous les yeux de ceux qui cherchent quoi faire près de chez toi — et leur permet de réserver et payer directement dans l&apos;app.
+            <p className="text-white/80 text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
+              Ton lieu apparaît sur la carte Jovial, tu publies tes événements et tu vends tes billets ou tes réservations dans la même appli :{" "}
+              <strong className="text-white">5 % TTC par vente payée, 0 € sur les billets gratuits</strong>.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
                 href="https://pro.getjovial.fr/establishment/offers"
                 className="inline-flex items-center justify-center gap-2 btn-orange font-bold px-8 py-4 rounded-2xl transition-colors text-lg"
               >
-                Inscrire mon établissement
+                Inscrire mon lieu gratuitement
               </a>
               <a
                 href="#contact"
                 className="inline-flex items-center justify-center gap-2 btn-cream font-bold px-8 py-4 rounded-2xl transition-colors text-lg"
               >
-                Demander une démo
+                Voir une démo
               </a>
             </div>
+            <ul className="mt-6 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2 text-white/85 text-sm font-semibold">
+              <li className="inline-flex items-center gap-1.5"><Check size={16} className="text-[#8FD9CF]" aria-hidden="true" /> Sans engagement au mois</li>
+              <li className="inline-flex items-center gap-1.5"><Check size={16} className="text-[#8FD9CF]" aria-hidden="true" /> Fiche configurée avec toi</li>
+              <li className="inline-flex items-center gap-1.5"><Check size={16} className="text-[#8FD9CF]" aria-hidden="true" /> Paiements par Stripe, versés sur ton compte</li>
+            </ul>
             <a href="https://pro.getjovial.fr/establishment/login" className="inline-block mt-5 text-white/80 font-semibold underline underline-offset-4 hover:text-white">
               J&apos;ai déjà un compte
             </a>
@@ -184,6 +209,22 @@ export default function EtablissementsPage() {
           {/* Mascotte (desktop) : Jovi aux couleurs inversées + éléments cartoon — 05/12/2026 */}
           <JoviHero />
         </div>
+      </section>
+
+      {/* Audit du site, lot 3 (14/12/2026, C13 et C19) : bande de confiance, uniquement des faits
+          réels (aucun faux chiffre, aucun faux client). Offre fondateur sans compteur (choix d'Esteban). */}
+      <section className="bg-[#FFE8BF] border-y-2 border-[#242D41] px-6 py-8">
+        <ul className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {trustItems.map((t) => (
+            <li key={t.title} className="flex items-start gap-3">
+              <span className="text-2xl leading-none mt-0.5" aria-hidden="true">{t.icon}</span>
+              <span>
+                <span className="block font-black text-[#242D41] leading-snug">{t.title}</span>
+                <span className="block text-sm text-[#242D41]/75 leading-snug mt-0.5">{t.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* C'est pour qui ? — éligibilité, surfacée tôt pour rassurer */}
@@ -201,25 +242,12 @@ export default function EtablissementsPage() {
             Dès que ton lieu accueille du public et propose une activité, une sortie ou un événement, tu as ta place sur Jovial — peu importe sa taille ou son style.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-2.5 mb-10">
-            {([
-              ["🍺", "Bar"], ["🍽️", "Restaurant"], ["☕", "Café"], ["🥂", "Guinguette"],
-              ["🎱", "Bar à jeux"], ["🎳", "Bowling"], ["🔐", "Escape game"], ["🎤", "Karaoké"],
-              ["😂", "Comedy club"], ["🎸", "Salle de concert"], ["🎭", "Théâtre"], ["🎬", "Cinéma"],
-              ["🏛️", "Tiers-lieu"], ["🧗", "Salle de sport"], ["🎨", "Atelier créatif"], ["🍷", "Bar à vin"],
-              ["🎢", "Parc de loisirs"], ["🖼️", "Musée"], ["⛳", "Mini-golf"], ["🤝", "Association"],
-            ] as [string, string][]).map(([emoji, label]) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 bg-[#FFF7EA] border border-[#EAD2A6] rounded-full px-4 py-2 text-sm font-semibold text-gray-700"
-              >
-                <span className="text-base leading-none">{emoji}</span> {label}
-              </span>
-            ))}
-            <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-[#2B4E93] bg-[#2B4E93]/5 border border-[#2B4E93]/15">
-              … et bien d&apos;autres
-            </span>
-          </div>
+          {/* Audit du site, lot 3 (14/12/2026, C13) : un onglet par type de lieu, avec des usages concrets. */}
+          <VenueTypeTabs />
+          <p className="text-gray-500 text-sm mt-8 mb-10">
+            Et aussi : bowling, karaoké, comedy club, salle de concert, théâtre, cinéma, salle de sport, musée, mini-golf, guinguette… Tu es une association ?{" "}
+            <a href="/associations" className="text-[#2B4E93] font-semibold hover:underline">Découvre l&apos;offre associations</a>.
+          </p>
 
           <EligibilityCheck />
           <p className="text-gray-400 text-sm mt-5">
@@ -228,8 +256,33 @@ export default function EtablissementsPage() {
         </div>
       </section>
 
-      {/* Bénéfices — Flip cards */}
+      {/* Audit du site, lot 3 (14/12/2026) : comment ça marche, en 3 étapes. */}
       <section className="py-20 px-6 bg-[#FFF3DE]">
+        <div className="max-w-5xl mx-auto text-center">
+          <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
+            <span className="w-6 h-px bg-[#EF6731]" />
+            Comment ça marche
+            <span className="w-6 h-px bg-[#EF6731]" />
+          </span>
+          <h2 className="text-4xl sm:text-5xl font-black mt-2 mb-12 jovial-grad-text leading-tight uppercase">
+            En ligne en 3 étapes
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            {steps.map((s, i) => (
+              <li key={s.title} className="bg-white border-2 border-[#242D41] rounded-2xl p-6 shadow-[4px_4px_0_#242D41]">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#EF6731] text-[#242D41] font-black text-lg border-2 border-[#242D41] mb-4" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="font-black text-lg text-[#242D41] mb-2">{s.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Bénéfices — Flip cards */}
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
@@ -285,7 +338,7 @@ export default function EtablissementsPage() {
       </section>
 
       {/* Paiements & billetterie */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-[#FFF3DE]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-4xl sm:text-5xl font-black mt-2 mb-3 jovial-grad-text leading-tight uppercase">
@@ -310,11 +363,18 @@ export default function EtablissementsPage() {
               );
             })}
           </div>
+
+          {/* Audit du site, lot 3 (14/12/2026, C16) : simulateur « combien je garde », sans comparatif. */}
+          <div id="simulateur" className="mt-16 text-center scroll-mt-24">
+            <h3 className="text-3xl sm:text-4xl font-black mb-3 jovial-grad-text leading-tight uppercase">Combien tu gardes sur tes ventes</h3>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed mb-10">Bouge les curseurs : commission Jovial, frais de carte et abonnement, tout est compté.</p>
+            <FeeSimulator />
+          </div>
         </div>
       </section>
 
       {/* Bons plans */}
-      <section className="py-20 px-6 bg-[#FFF3DE]">
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
