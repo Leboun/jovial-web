@@ -225,7 +225,10 @@ export default function CguPage() {
           l&apos;application :
         </p>
         <ul className="list-disc pl-6 space-y-1 text-gray-700">
-          <li>un crédit Jovial de 20 euros ;</li>
+          <li>
+            un crédit Jovial de 20 euros, ou de 10 euros lorsque l&apos;établissement parrainé est une
+            association ;
+          </li>
           <li>
             ou, là où l&apos;abonnement Jovial+ est proposé, trois mois de Jovial+ offerts. Ils s&apos;ajoutent
             à la fin de son accès en cours. S&apos;il est abonné par Google Play, sa prochaine échéance est
@@ -233,12 +236,14 @@ export default function CguPage() {
           </li>
         </ul>
         <p className="text-gray-700 leading-relaxed">
-          Sans choix de sa part, le parrain reçoit le crédit. Un même Utilisateur peut recevoir au plus cinq
+          Le choix peut être fait ou modifié dans l&apos;application tant que la récompense n&apos;a pas été
+          versée. Sans choix de sa part, le parrain reçoit le crédit, versé automatiquement dès que les
+          conditions sont remplies. Un même Utilisateur peut recevoir au plus cinq
           crédits de parrainage sur douze mois glissants ; au-delà, la récompense prend la forme de trois mois
           de Jovial+ lorsque cet abonnement est proposé. Il est impossible de parrainer un établissement dont
           on est le titulaire, le gérant, l&apos;associé ou un membre de l&apos;équipe. La récompense est
           personnelle ; elle n&apos;est ni échangeable, ni convertible en argent, ni cessible. Le parrain est
-          notifié lorsque le parrainage est validé.
+          notifié lorsque le parrainage est validé et lorsque la récompense est versée.
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Crédit Jovial.</strong> Le crédit est offert gratuitement par Jovial ; il ne peut être ni
@@ -279,17 +284,20 @@ export default function CguPage() {
             ne donne plus rien ;
           </li>
           <li>
-            le crédit obtenu ne s&apos;utilise que chez le ou les établissements indiqués dans
+            selon le code, le crédit obtenu s&apos;utilise chez tous les établissements partenaires qui
+            vendent dans l&apos;application, ou seulement chez le ou les établissements indiqués dans
             l&apos;application, pour régler des billets, des réservations d&apos;activités ou des bons
             plans achetés dans l&apos;application ;
           </li>
           <li>
-            il est valable jusqu&apos;à la date de fin indiquée dans l&apos;application ; passé cette date,
-            la part non utilisée est perdue ;
+            il est valable jusqu&apos;à la date de fin fixée pour le code et indiquée dans
+            l&apos;application, la même pour toutes les personnes qui l&apos;ont obtenu ; passé cette
+            date, la part non utilisée est perdue ;
           </li>
           <li>
-            le titulaire, le gérant et les membres de l&apos;équipe d&apos;un établissement ne peuvent pas
-            utiliser un code valable chez cet établissement.
+            le crédit promotionnel ne peut jamais être utilisé chez un établissement dont
+            l&apos;Utilisateur est le titulaire, le gérant ou un membre de l&apos;équipe ; un code valable
+            uniquement chez de tels établissements lui est refusé.
           </li>
         </ul>
         <p className="text-gray-700 leading-relaxed">
