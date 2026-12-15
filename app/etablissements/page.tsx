@@ -1,7 +1,9 @@
-﻿import { Check, CreditCard, Percent, QrCode, RefreshCcw, Tag } from "lucide-react";
+﻿import { ArrowLeftRight, Check, CreditCard, Percent, QrCode, Receipt, RefreshCcw, Scale, Tag } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ProspectForm from "@/components/ProspectForm";
+import { DEMO_BOOKING_URL } from "@/lib/appLinks";
 import StickyDemoBar from "@/components/StickyDemoBar";
 import EligibilityCheck from "@/components/EligibilityCheck";
 import FeeSimulator from "@/components/FeeSimulator";
@@ -129,21 +131,39 @@ const steps = [
   { title: "Publie, vends, scanne", desc: "Ton premier événement, tes billets et le scanner intégré à Jovial Pro le jour J. Ton kit (affiche, QR, visuels) est prêt." },
 ];
 
+// Audit du site, lot 4 (15/12/2026) : « billets protégés », chaque point vérifié dans le code de l'appli
+// (paiement direct sur le compte Stripe du lieu, commission et frais pris sur la vente, transfert réglable
+// par événement avec nouveau QR, remboursement par le lieu, médiateur CM2C).
 const paymentFeatures = [
   {
-    icon: CreditCard,
-    title: "Réservations payées en ligne",
-    desc: "Tes clients réservent et paient directement dans l'app. Notre commission n'est que de 5 % TTC : tu reçois 95 % du montant moins les frais de carte (~1,5 % + 0,25 €), versés automatiquement sur ton compte.",
+    icon: QrCode,
+    title: "Billet nominatif avec QR",
+    desc: "Chaque billet porte un nom et un QR unique, contrôlé à l'entrée avec le scanner de Jovial Pro, par toi ou ton équipe.",
   },
   {
-    icon: QrCode,
-    title: "Billetterie d'événements",
-    desc: "Vends tes billets dans l'app : billets nominatifs avec QR code, scanner intégré à Jovial Pro pour contrôler l'entrée — par toi ou ton équipe avec des comptes staff.",
+    icon: CreditCard,
+    title: "L'argent va sur ton compte",
+    desc: "Paiement par Stripe, directement sur ton compte : Jovial ne garde pas tes fonds. Sa commission de 5 % TTC est prélevée à la vente.",
+  },
+  {
+    icon: Receipt,
+    title: "Prix affiché = prix payé",
+    desc: "Aucun frais ajouté à l'acheteur au moment de payer : la commission et les frais de carte sont pris sur ta vente.",
   },
   {
     icon: RefreshCcw,
-    title: "Remboursements en un clic",
-    desc: "Un événement annulé, un imprévu ? Tu rembourses une commande en un clic depuis ton espace, et les billets sont automatiquement invalidés.",
+    title: "Remboursement en un clic",
+    desc: "Un événement annulé, un imprévu ? Tu rembourses depuis ton espace, et les billets sont automatiquement invalidés.",
+  },
+  {
+    icon: ArrowLeftRight,
+    title: "Transfert encadré",
+    desc: "Le transfert à un ami se fait dans l'appli, si tu l'autorises pour ton événement, avec un nouveau QR. La revente sans l'accord de l'organisateur est interdite (art. 313-6-2 du Code pénal).",
+  },
+  {
+    icon: Scale,
+    title: "CGV et médiateur",
+    desc: "Un litige avec un acheteur ? Les CGV sont publiques et le médiateur de la consommation (CM2C) est indiqué.",
   },
 ];
 
@@ -369,10 +389,10 @@ export default function EtablissementsPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <h2 className="text-4xl sm:text-5xl font-black mt-2 mb-3 jovial-grad-text leading-tight uppercase">
-              Encaisse en ligne, sans terminal
+              Des billets protégés, pour toi et tes clients
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
-              Réservations et billets payés directement dans l&apos;app, l&apos;argent versé sur ton compte. Paiements sécurisés par Stripe.
+              Réservations et billets payés dans l&apos;appli, sans terminal : l&apos;argent arrive sur ton compte, et tes clients savent ce qu&apos;ils paient.
             </p>
           </div>
 
@@ -557,6 +577,35 @@ export default function EtablissementsPage() {
               </div>
             ))}
           </div>
+          <p className="mt-10 text-center text-gray-600 max-w-3xl mx-auto">
+            <strong className="text-[#242D41]">Offre fondateur :</strong> -30 % sur la 1re année pour les 30 premiers lieux en annuel, -20 % du 31e au 100e. Automatique, sans code.
+          </p>
+        </div>
+      </section>
+
+      {/* Audit du site, lot 4 (15/12/2026) : la preuve humaine, avant d'avoir des clients à citer. */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10">
+          <div className="shrink-0 w-48 sm:w-56 rounded-3xl border-4 border-[#242D41] shadow-[6px_6px_0_#242D41] overflow-hidden rotate-[-2deg] bg-white">
+            <Image src="/esteban-vialette.jpg" alt="Esteban Vialette, fondateur de Jovial" width={800} height={1007} sizes="224px" className="w-full h-auto" />
+          </div>
+          <div className="text-center md:text-left">
+            <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-3">
+              <span className="w-6 h-px bg-[#EF6731]" />
+              Qui est derrière Jovial ?
+              <span className="w-6 h-px bg-[#EF6731]" />
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black mb-4 text-[#242D41] leading-tight">Une personne, pas une multinationale</h2>
+            <p className="text-gray-700 text-lg leading-relaxed mb-4">
+              « Je m&apos;appelle Esteban. J&apos;ai toujours baigné dans le milieu associatif, puis j&apos;ai travaillé dans les partenariats, pour un grand festival et pour une ONG. Partout, j&apos;ai fait le même constat : il se passe plein de choses près de chez nous, mais on passe à côté. J&apos;ai créé Jovial pour que les lieux, les commerces et les associations soient enfin vus par ceux qui cherchent quoi faire. »
+            </p>
+            <p className="text-gray-600 mb-5">
+              Pour les premiers lieux, je m&apos;engage à configurer ta fiche avec toi si tu le souhaites, et à répondre moi-même à tes messages.
+            </p>
+            <Link href="/a-propos" className="font-bold text-[#2B4E93] underline underline-offset-4 hover:text-[#242D41]">
+              Mon parcours →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -575,6 +624,27 @@ export default function EtablissementsPage() {
           </div>
           <div className="space-y-4">
             {[
+              // Audit du site, lot 4 (15/12/2026) : les objections des gérants en tête de la FAQ.
+              {
+                q: "Personne n'a encore l'appli, ça sert à quoi ?",
+                a: "Jovial démarre : c'est pour ça que tout est gratuit jusqu'au 30 juin 2027. Ton kit (affiche, QR) fait installer l'appli à tes propres clients, qui découvrent ensuite les autres lieux, et inversement. Tu ne risques rien : rien n'est débité avant le 1er juillet 2027."
+              },
+              {
+                q: "J'ai déjà Google et Instagram.",
+                a: "Garde-les ! Google et Instagram te montrent surtout à ceux qui te cherchent déjà. Jovial te fait découvrir par ceux qui cherchent quoi faire près d'eux, et leur permet de réserver et payer au même endroit."
+              },
+              {
+                q: "Encore un abonnement ?",
+                a: "0 € jusqu'au 30 juin 2027. Ensuite, tu choisis : continuer, changer d'offre ou arrêter. Au mois, c'est sans engagement."
+              },
+              {
+                q: "Qui encaisse l'argent ?",
+                a: "Toi, directement sur ton compte Stripe. Jovial prélève sa commission (5 % TTC) à chaque vente et t'envoie chaque mois une facture récapitulative."
+              },
+              {
+                q: "Combien de temps ça me prend ?",
+                a: "Ta fiche se remplit une fois (on peut la faire avec toi), puis un événement se publie en quelques minutes, depuis ton téléphone ou ton ordinateur."
+              },
               {
                 q: "Comment mes clients me trouvent, concrètement ?",
                 a: "Quand quelqu'un cherche quoi faire près de chez lui, ta fiche et tes événements apparaissent sur sa carte — sans qu'il ait à te connaître. Et les utilisateurs qui t'ont mis en favori reçoivent une notification à chaque nouvel événement que tu publies."
@@ -608,10 +678,6 @@ export default function EtablissementsPage() {
                 a: "Non. L'abonnement mensuel se résilie quand tu veux ; l'offre à l'année, payée pour un an, revient moins chère. Une résiliation prend effet à la fin de la période déjà payée. Tu peux passer à une offre supérieure à tout moment (au prorata) ; pour descendre d'offre, tu résilies et tu choisis la nouvelle à l'échéance."
               },
               {
-                q: "Mon établissement est déjà sur Google et les réseaux, pourquoi Jovial en plus ?",
-                a: "Google et Instagram te montrent surtout à ceux qui te cherchent déjà. Jovial te fait découvrir par ceux qui cherchent quoi faire près d'eux, au moment où ils décident de sortir — et te donne réservations et billetterie au même endroit."
-              },
-              {
                 q: "Comment inscrire mon établissement ?",
                 a: "Clique sur « Inscrire mon établissement », crée ton compte sur Jovial Pro et configure ta fiche en quelques étapes. Elle apparaît sur la carte dès que tu as créé ton avantage membres."
               },
@@ -634,17 +700,34 @@ export default function EtablissementsPage() {
 
       {/* CTA contact */}
       <section id="contact" className="py-16 px-6 bg-[#2B4E93] text-white scroll-mt-24">
-        <div className="max-w-2xl mx-auto">
+        {/* Audit du site, lot 4 (15/12/2026) : démo en une étape. Formulaire court OU créneau direct
+            (lien vers l'agenda Cal.com, sans script tiers chargé dans la page). */}
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-3">Tu veux voir Jovial Pro en vrai ?</h2>
-            <p className="text-white/70 text-lg">
-              Laisse-nous tes coordonnées : en 30 minutes, on te montre comment Jovial peut remplir ton lieu. Gratuit et sans engagement.
+            <h2 className="text-3xl sm:text-4xl font-bold mb-3">On te montre tout en 30 minutes</h2>
+            <p className="text-white/75 text-lg max-w-2xl mx-auto">
+              En visio ou au téléphone, sur un vrai espace Pro. Gratuit et sans engagement : tu repars avec ta fiche prête si tu veux.
             </p>
           </div>
-          <ProspectForm />
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
+            <div>
+              <p className="font-bold text-lg mb-4 text-center lg:text-left">Être rappelé</p>
+              <ProspectForm />
+            </div>
+            {DEMO_BOOKING_URL && (
+              <div className="bg-white/10 border border-white/25 rounded-2xl p-6 text-center">
+                <p className="text-3xl mb-2" aria-hidden="true">📅</p>
+                <p className="font-bold text-lg mb-2">Ou choisis ton créneau tout de suite</p>
+                <p className="text-white/75 text-sm mb-5">L&apos;agenda s&apos;ouvre dans un nouvel onglet : tu réserves en direct, sans formulaire.</p>
+                <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener" className="inline-flex items-center justify-center w-full btn-orange font-bold px-6 py-3.5 rounded-2xl">
+                  Choisir mon créneau
+                </a>
+              </div>
+            )}
+          </div>
         </div>
       </section>
-      <StickyDemoBar />
+      <StickyDemoBar secondary={{ href: "https://pro.getjovial.fr/establishment/offers", label: "Inscrire mon lieu" }} label="Démo 30 min" />
     </>
   );
 }

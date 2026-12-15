@@ -21,6 +21,7 @@ export default function Footer() {
             <li><Link href="/etablissements#contact" className="inline-flex items-center min-h-11 min-w-11 text-[#6B6152] text-sm hover:text-[#2B4E93] transition-colors">Tu gères un lieu ? Demande une démo</Link></li>
             <li><Link href="/associations" className="inline-flex items-center min-h-11 min-w-11 text-[#6B6152] text-sm hover:text-[#2B4E93] transition-colors">Associations</Link></li>
             <li><Link href="/actualites" className="inline-flex items-center min-h-11 min-w-11 text-[#6B6152] text-sm hover:text-[#2B4E93] transition-colors">Découvrir</Link></li>
+            <li><Link href="/a-propos" className="inline-flex items-center min-h-11 min-w-11 text-[#6B6152] text-sm hover:text-[#2B4E93] transition-colors">Qui est derrière Jovial ?</Link></li>
             {PREMIUM_ENABLED && <li><Link href="/premium" className="inline-flex items-center min-h-11 min-w-11 text-[#6B6152] text-sm hover:text-[#2B4E93] transition-colors">Jovial+</Link></li>}
           </ul>
         </div>

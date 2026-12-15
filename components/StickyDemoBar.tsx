@@ -5,7 +5,16 @@ import { useEffect, useState } from "react";
 // BARRE « DEMANDER UNE DÉMO » fixée en bas de l'écran, sur téléphone uniquement (page Établissements).
 // Elle apparaît une fois le haut de page dépassé et se cache quand le formulaire (#contact) est visible,
 // pour ne jamais le recouvrir.
-export default function StickyDemoBar({ href = "#contact", label = "Demander une démo de 30 min" }: { href?: string; label?: string }) {
+// Audit du site, lot 4 (15/12/2026) : barre double possible (secondary = inscription, en orange).
+export default function StickyDemoBar({
+  href = "#contact",
+  label = "Demander une démo de 30 min",
+  secondary,
+}: {
+  href?: string;
+  label?: string;
+  secondary?: { href: string; label: string };
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
 
@@ -34,13 +43,24 @@ export default function StickyDemoBar({ href = "#contact", label = "Demander une
       style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
       aria-hidden={!show}
     >
-      <a
-        href={href}
-        tabIndex={show ? 0 : -1}
-        className="flex items-center justify-center w-full btn-orange font-bold py-3.5 rounded-2xl transition-colors"
-      >
-        📅 {label}
-      </a>
+      <div className="flex gap-3">
+        {secondary && (
+          <a
+            href={secondary.href}
+            tabIndex={show ? 0 : -1}
+            className="flex-1 flex items-center justify-center btn-orange font-bold py-3.5 rounded-2xl transition-colors text-center"
+          >
+            {secondary.label}
+          </a>
+        )}
+        <a
+          href={href}
+          tabIndex={show ? 0 : -1}
+          className={`flex-1 flex items-center justify-center font-bold py-3.5 rounded-2xl transition-colors text-center ${secondary ? "btn-cream" : "btn-orange"}`}
+        >
+          📅 {label}
+        </a>
+      </div>
     </div>
   );
 }

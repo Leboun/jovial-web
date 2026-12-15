@@ -9,7 +9,8 @@ import { SUPABASE_URL } from "@/lib/supabasePublic";
 // FORMULAIRE PROSPECTS (module prospects, lot A, nov. 2026) : « Tu gères un lieu ? ».
 // Envoie à la fonction lead-submit (table prospects + alerte au fondateur), puis
 // redirige vers /etablissements/merci (bouton « Réserver ma démo »).
-// Court volontairement : 5 champs obligatoires, téléphone et message facultatifs.
+// Audit du site, lot 4 (15/12/2026) : 4 champs obligatoires visibles (lieu, ville, prénom, e-mail) ;
+// type de lieu et message passent dans « Plus de détails » (facultatifs : le serveur met « autre » par défaut).
 
 const VENUE_TYPES: [string, string][] = [
   ["bar", "Bar"],
@@ -108,14 +109,6 @@ export default function ProspectForm({ variant = "venue" }: { variant?: "venue" 
         </div>
       </div>
 
-      {!asso && <div>
-        <label className={label} htmlFor="pf-type">Type de lieu *</label>
-        <select id="pf-type" name="venueType" required defaultValue="" className={input + " appearance-none"}>
-          <option value="" disabled className="text-[#242D41]">Choisis…</option>
-          {VENUE_TYPES.map(([v, l]) => <option key={v} value={v} className="text-[#242D41]">{l}</option>)}
-        </select>
-      </div>}
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className={label} htmlFor="pf-first">Ton prénom *</label>
@@ -132,10 +125,24 @@ export default function ProspectForm({ variant = "venue" }: { variant?: "venue" 
         <input id="pf-phone" name="phone" type="tel" maxLength={30} placeholder="06 12 34 56 78" autoComplete="tel" className={input} />
       </div>
 
-      <div>
-        <label className={label} htmlFor="pf-msg">{asso ? "Un mot sur ton association ou tes attentes " : "Un mot sur ton lieu ou tes attentes "}<span className="font-normal text-white/60">(facultatif)</span></label>
-        <textarea id="pf-msg" name="message" rows={3} maxLength={1500} placeholder={asso ? "Un loto en mars, on cherche des bénévoles, on veut vendre nos billets en ligne…" : "Quiz le jeudi, tournois de billard, on veut remplir les mardis…"} className={input + " resize-none"} />
-      </div>
+      <details className="group">
+        <summary className="cursor-pointer text-sm font-semibold text-white/85 list-none [&::-webkit-details-marker]:hidden">
+          <span className="underline underline-offset-4">Plus de détails</span> <span className="font-normal text-white/60">(facultatif)</span>
+        </summary>
+        <div className="flex flex-col gap-4 mt-4">
+          {!asso && <div>
+            <label className={label} htmlFor="pf-type">Type de lieu</label>
+            <select id="pf-type" name="venueType" defaultValue="" className={input + " appearance-none"}>
+              <option value="" className="text-[#242D41]">Choisis…</option>
+              {VENUE_TYPES.map(([v, l]) => <option key={v} value={v} className="text-[#242D41]">{l}</option>)}
+            </select>
+          </div>}
+          <div>
+            <label className={label} htmlFor="pf-msg">{asso ? "Un mot sur ton association ou tes attentes " : "Un mot sur ton lieu ou tes attentes "}<span className="font-normal text-white/60">(facultatif)</span></label>
+            <textarea id="pf-msg" name="message" rows={3} maxLength={1500} placeholder={asso ? "Un loto en mars, on cherche des bénévoles, on veut vendre nos billets en ligne…" : "Quiz le jeudi, tournois de billard, on veut remplir les mardis…"} className={input + " resize-none"} />
+          </div>
+        </div>
+      </details>
 
       <label className={"flex items-start gap-3 text-sm text-white/85 cursor-pointer" + (missing.includes("consent") ? " text-red-200" : "")}>
         <input name="consent" type="checkbox" required className="mt-1 h-4 w-4 shrink-0 accent-[#5CB6AC]" />
