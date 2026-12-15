@@ -13,6 +13,8 @@ import { PREMIUM_ENABLED } from "@/lib/features";
 const HOME_TITLE = "Jovial — l'appli des sorties et activités près de chez toi";
 const HOME_DESCRIPTION = "Sortir, jouer, se retrouver : concerts, comedy clubs, tournois, activités, événements… tout ce qui t'attend près de chez toi, à réserver en deux clics.";
 export const metadata: Metadata = {
+  // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
+  itunes: { appId: "6779774685" },
   title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },

@@ -10,6 +10,8 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
+  // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
+  itunes: { appId: "6779774685" },
   description: DESCRIPTION,
   alternates: { canonical: "/securite" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.getjovial.fr/securite", siteName: "Jovial", locale: "fr_FR", type: "website" },

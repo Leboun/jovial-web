@@ -5,6 +5,8 @@ import ProspectForm from "@/components/ProspectForm";
 import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
+  // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
+  itunes: { appId: "6779774685" },
   title: "Découvrir — Jovial",
   description: "Événements à venir, lieux d'activités, scènes locales — près de chez toi.",
 };

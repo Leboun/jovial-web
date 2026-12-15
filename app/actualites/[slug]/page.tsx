@@ -17,6 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   return {
     title: `${article.title} — Jovial`,
+    // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
+    itunes: { appId: "6779774685" },
     description: article.excerpt,
     alternates: { canonical: `/actualites/${article.slug}` },
     openGraph: {

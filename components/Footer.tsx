@@ -32,7 +32,9 @@ const columns: { title: string; links: { href: string; label: string; external?:
     links: [
       { href: "/a-propos", label: "Qui est derrière Jovial ?" },
       { href: "/securite", label: "Sécurité et confiance" },
-      { href: "mailto:hello@getjovial.fr", label: "Contact", external: true },
+      { href: "/aide", label: "Aide" },
+      { href: "/contact", label: "Contact" },
+      { href: "/presse", label: "Presse" },
     ],
   },
   {
