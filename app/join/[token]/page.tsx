@@ -17,7 +17,7 @@ export default function JoinClubPage() {
   // assetlinks) ouvrent déjà l'appli quand elle est là ; sinon le bouton reste disponible.
 
   return (
-    <main
+    <div
       style={{
         minHeight: "100dvh",
         background: "#2B4E93",
@@ -63,6 +63,6 @@ export default function JoinClubPage() {
           Découvre Jovial
         </Link>
       </p>
-    </main>
+    </div>
   );
 }

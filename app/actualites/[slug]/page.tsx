@@ -121,7 +121,7 @@ function renderContent(content: string) {
             className="w-full rounded-2xl shadow-sm"
           />
           {caption ? (
-            <figcaption className="mt-2 text-center text-sm text-gray-400 italic">
+            <figcaption className="mt-2 text-center text-sm text-[#6B6152] italic">
               {caption}
             </figcaption>
           ) : null}
@@ -214,7 +214,7 @@ export default async function ArticlePage({ params }: Props) {
               {article.tagEmoji} {article.tag}
             </span>
             {article.city && (
-              <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+              <span className="inline-flex items-center gap-1 text-xs text-[#6B6152]">
                 <MapPin size={11} />
                 {article.city}
               </span>
@@ -227,7 +227,7 @@ export default async function ArticlePage({ params }: Props) {
 
           <p className="text-gray-500 text-xl leading-relaxed mb-8">{article.excerpt}</p>
 
-          <div className="flex items-center gap-5 text-sm text-gray-400">
+          <div className="flex items-center gap-5 text-sm text-[#6B6152]">
             <span className="flex items-center gap-1.5">
               <Calendar size={13} />
               <time dateTime={iso}>{article.date}</time>
@@ -303,7 +303,7 @@ export default async function ArticlePage({ params }: Props) {
                     <h3 className="font-bold text-[#242D41] leading-snug mb-3 group-hover:text-[#2B4E93] transition-colors flex-1">
                       {a.title}
                     </h3>
-                    <p className="text-xs text-gray-400 flex items-center gap-1">
+                    <p className="text-xs text-[#6B6152] flex items-center gap-1">
                       <Clock size={11} />
                       {a.readTime} de lecture
                     </p>

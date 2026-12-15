@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function SuppressionComptePage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
+    <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Supprimer mon compte</h1>
       <p className="text-sm text-gray-500 mb-8">Application Jovial, éditée par la société Jovial (SASU).</p>
 
@@ -65,6 +65,6 @@ export default function SuppressionComptePage() {
           <a className="text-[#2B4E93] underline" href="/confidentialite">politique de confidentialité</a>.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

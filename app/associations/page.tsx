@@ -119,12 +119,19 @@ export default function AssociationsPage() {
 
         <div className="max-w-5xl mx-auto relative flex flex-col lg:flex-row items-center gap-10">
           <div className="w-full lg:flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 border border-white/20">
+            {/* Audit du site, lot 5 (C23) : Jovi aussi sur mobile, en petit. */}
+            <div className="lg:hidden mb-3"><JoviHero width={120} /></div>
+            <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-white/20">
               🤝 Pour les associations
             </div>
+            {/* Audit du site, lot 5 (C18) : la gratuité dès le haut de page, face aux outils 100 % gratuits. */}
+            <div className="mb-6 inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 bg-[#FFE8BF] text-[#242D41] text-sm font-bold px-4 py-2 rounded-2xl">
+              🎁 Gratuit pour ton asso
+              <span className="font-semibold text-[#242D41]/75">· offres payantes offertes jusqu&apos;au 30 juin 2027</span>
+            </div>
             <h1 className="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.02] mb-6">
-              Ton association mérite{" "}
-              <span className="text-[#8FD9CF]">d&apos;être connue.</span>
+              Fais connaître ton asso,{" "}
+              <span className="text-[#8FD9CF]">gratuitement.</span>
             </h1>
             <p className="text-white/75 text-xl leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
               Sport, culture, solidarité, comité des fêtes… Jovial met ton association et tes événements sous les yeux des habitants qui cherchent quoi faire près de chez eux — et te donne une billetterie clé en main. Gratuit pour commencer.
@@ -238,7 +245,7 @@ export default function AssociationsPage() {
       </section>
 
       {/* Tarifs */}
-      <section className="py-20 px-6 bg-[#FFF3DE]">
+      <section id="tarifs" className="py-20 px-6 bg-[#FFF3DE] scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
@@ -270,10 +277,10 @@ export default function AssociationsPage() {
                 )}
                 <div className="mb-6">
                   <p className="font-bold text-lg text-[#242D41]">{plan.name}</p>
-                  <p className="text-gray-400 text-xs font-semibold uppercase tracking-wider mt-0.5">{plan.tagline}</p>
+                  <p className="text-[#6B6152] text-xs font-semibold uppercase tracking-wider mt-0.5">{plan.tagline}</p>
                   <div className="flex items-end gap-1 mt-3">
                     <p className="text-4xl font-black text-[#242D41]">{plan.price}</p>
-                    {plan.period && <p className="text-gray-400 text-sm mb-1">{plan.period}</p>}
+                    {plan.period && <p className="text-[#6B6152] text-sm mb-1">{plan.period}</p>}
                   </div>
                   <p className="text-gray-500 text-sm mt-3 leading-relaxed">{plan.desc}</p>
                 </div>
@@ -283,9 +290,9 @@ export default function AssociationsPage() {
                     <li key={f} className="flex items-start gap-3 text-sm">
                       <Check
                         size={15}
-                        className={`shrink-0 mt-0.5 ${i === 0 && plan.name !== "Asso Découverte" ? "text-gray-400" : "text-green-500"}`}
+                        className={`shrink-0 mt-0.5 ${i === 0 && plan.name !== "Asso Découverte" ? "text-[#6B6152]" : "text-green-500"}`}
                       />
-                      <span className={`${i === 0 && plan.name !== "Asso Découverte" ? "text-gray-400" : "text-gray-700"}`}>
+                      <span className={`${i === 0 && plan.name !== "Asso Découverte" ? "text-[#6B6152]" : "text-gray-700"}`}>
                         {f}
                       </span>
                     </li>
@@ -301,7 +308,7 @@ export default function AssociationsPage() {
               </div>
             ))}
           </div>
-          <p className="text-center text-gray-400 text-sm mt-8 max-w-2xl mx-auto">
+          <p className="text-center text-[#6B6152] text-sm mt-8 max-w-2xl mx-auto">
             À l&apos;inscription, on te demande ton numéro RNA (le numéro de ton association au répertoire national) pour vérifier qu&apos;il s&apos;agit bien d&apos;une association.
           </p>
         </div>

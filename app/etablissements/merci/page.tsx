@@ -20,7 +20,7 @@ export default function MerciPage() {
   }, []);
 
   return (
-    <main className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
+    <div className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
       <div className="max-w-xl mx-auto text-center">
         <JoviHero width={170} className="mb-4" />
         <h1 className="text-4xl sm:text-5xl font-bold mb-4">Merci{first ? ` ${first}` : ""} ! 🎉</h1>
@@ -66,6 +66,6 @@ export default function MerciPage() {
           <Link href={asso ? "/associations" : "/etablissements"} className="text-white/80 underline">← Retour à la page {asso ? "associations" : "établissements"}</Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

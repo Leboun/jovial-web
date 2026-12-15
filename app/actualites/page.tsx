@@ -59,7 +59,7 @@ export default function MagazinePage() {
       {featured && (
         <section className="py-12 px-6 bg-[#FFF3DE]">
           <div className="max-w-5xl mx-auto">
-            <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-5">À la une</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#6B6152] mb-5">À la une</p>
             <Link href={`/actualites/${featured.slug}`} className="group block">
               <article className="bg-[#FFF7EA] rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
                 <div className="h-2 w-full" style={{ backgroundColor: featured.tagColor }} />
@@ -72,7 +72,7 @@ export default function MagazinePage() {
                       {featured.tagEmoji} {featured.tag}
                     </span>
                     {featured.city && (
-                      <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#6B6152]">
                         <MapPin size={11} />
                         {featured.city}
                       </span>
@@ -82,7 +82,7 @@ export default function MagazinePage() {
                     {featured.title}
                   </h2>
                   <p className="text-gray-500 text-lg leading-relaxed mb-6 max-w-3xl">{featured.excerpt}</p>
-                  <div className="flex items-center gap-5 text-sm text-gray-400">
+                  <div className="flex items-center gap-5 text-sm text-[#6B6152]">
                     <span className="flex items-center gap-1.5"><Calendar size={13} />{featured.date}</span>
                     <span className="flex items-center gap-1.5"><Clock size={13} />{featured.readTime} de lecture</span>
                     <span className="text-[#2B4E93] font-semibold group-hover:underline">Lire l&apos;article →</span>
@@ -110,7 +110,7 @@ export default function MagazinePage() {
                       {a.tagEmoji} {a.tag}
                     </span>
                     {a.city && (
-                      <span className="inline-flex items-center gap-1 text-xs text-gray-400">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#6B6152]">
                         <MapPin size={11} />
                         {a.city}
                       </span>
@@ -121,7 +121,7 @@ export default function MagazinePage() {
                   </h2>
                   <p className="text-gray-500 text-sm leading-relaxed mb-5">{a.excerpt}</p>
                   <div className="flex items-center justify-between mt-auto">
-                    <span className="flex items-center gap-1 text-xs text-gray-400">
+                    <span className="flex items-center gap-1 text-xs text-[#6B6152]">
                       <Clock size={11} />
                       {a.readTime} de lecture
                     </span>

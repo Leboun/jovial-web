@@ -28,7 +28,7 @@ export default function DesabonnementPage() {
   }
 
   return (
-    <main className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
+    <div className="jovial-block text-white min-h-[80vh] pt-36 pb-20 px-6 flex items-center">
       <div className="max-w-xl mx-auto text-center">
         <JoviHero width={160} className="mb-4" />
         {state === "done" ? (
@@ -59,6 +59,6 @@ export default function DesabonnementPage() {
           <Link href="/" className="text-white/80 underline">← Retour à l&apos;accueil</Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

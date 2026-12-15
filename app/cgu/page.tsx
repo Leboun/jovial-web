@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function CguPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
+    <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
       <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 15 décembre 2026</p>
 
@@ -419,6 +419,6 @@ export default function CguPage() {
           <a className="text-[#2B4E93] underline" href="mailto:hello@getjovial.fr">hello@getjovial.fr</a>.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

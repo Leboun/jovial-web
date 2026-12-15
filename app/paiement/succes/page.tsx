@@ -20,7 +20,7 @@ export default async function PaiementSucces({
   const appLink = isTicket && eventId ? `jovial://event/${eventId}` : "jovial://";
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#FFF7EA] px-6">
+    <div className="min-h-screen flex items-center justify-center bg-[#FFF7EA] px-6">
       <AppReturn status="ok" />
       <div className="max-w-md w-full bg-[#FFF7EA] rounded-3xl border border-[#EAD2A6] shadow-sm p-8 text-center">
         <div className="text-5xl mb-4">{isTicket ? "🎟️" : "✅"}</div>
@@ -44,8 +44,8 @@ export default async function PaiementSucces({
         >
           Revenir dans Jovial
         </a>
-        <p className="text-sm text-gray-400">Bonne sortie ! 🎉</p>
+        <p className="text-sm text-[#6B6152]">Bonne sortie ! 🎉</p>
       </div>
-    </main>
+    </div>
   );
 }

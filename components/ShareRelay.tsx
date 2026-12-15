@@ -104,7 +104,7 @@ export default function ShareRelay({ kind, rawId }: { kind: ShareKind; rawId: st
   const gone = loaded && valid && !preview;
 
   return (
-    <main
+    <div
       style={{
         minHeight: "100dvh",
         background: "#2B4E93",
@@ -163,6 +163,6 @@ export default function ShareRelay({ kind, rawId }: { kind: ShareKind; rawId: st
           Android : bientôt disponible, inscris-toi pour être prévenu
         </Link>
       )}
-    </main>
+    </div>
   );
 }

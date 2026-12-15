@@ -52,7 +52,7 @@ export default function VenueQrPage() {
   };
 
   return (
-    <main
+    <div
       style={{
         minHeight: "100dvh",
         background: "#2B4E93",
@@ -111,6 +111,6 @@ export default function VenueQrPage() {
           Android : bientôt disponible, inscris-toi pour être prévenu
         </Link>
       )}
-    </main>
+    </div>
   );
 }

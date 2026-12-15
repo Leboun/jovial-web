@@ -82,7 +82,7 @@ export default function HomePage() {
           <div id="telecharger" className="scroll-mt-28 w-full flex flex-col items-center">
             <DownloadSection />
           </div>
-          <p className="text-white/35 text-xs mt-4">iOS 16+ et Android 10+. Gratuit, sans publicité.</p>
+          <p className="text-white/80 text-xs mt-4">iOS 16+ et Android 10+. Gratuit, sans publicité.</p>
         </div>
       </section>
 
@@ -378,7 +378,7 @@ export default function HomePage() {
           <div className="flex justify-center">
             <DownloadSection />
           </div>
-          <p className="text-white/30 text-xs mt-5">Gratuit, sans publicité. iOS 16+ et Android 10+.</p>
+          <p className="text-white/80 text-xs mt-5">Gratuit, sans publicité. iOS 16+ et Android 10+.</p>
         </div>
       </section>
     </>

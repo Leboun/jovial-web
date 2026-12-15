@@ -111,7 +111,7 @@ export default function EligibilityCheck() {
             {signupLabel} →
           </a>
           <div className="mt-4">
-            <button onClick={reset} className="text-gray-400 text-sm hover:text-gray-600 underline">
+            <button onClick={reset} className="text-[#6B6152] text-sm hover:text-gray-600 underline">
               Refaire le test
             </button>
           </div>

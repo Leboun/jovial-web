@@ -108,7 +108,7 @@ export default function PremiumPage() {
             <div className="border border-[#EAD2A6] rounded-2xl p-8">
               <div className="mb-6">
                 <p className="font-bold text-xl text-[#242D41]">Gratuit</p>
-                <p className="text-3xl font-black mt-2 text-[#242D41]">0 €<span className="text-base font-medium text-gray-400"> / mois</span></p>
+                <p className="text-3xl font-black mt-2 text-[#242D41]">0 €<span className="text-base font-medium text-[#6B6152]"> / mois</span></p>
               </div>
               <ul className="space-y-3">
                 {free.map((item) => (
@@ -127,20 +127,20 @@ export default function PremiumPage() {
               </div>
               <div className="mb-6">
                 <p className="font-bold text-xl">Jovial+</p>
-                <p className="text-3xl font-black mt-2">2,99 €<span className="text-base font-medium text-white/50"> / mois</span></p>
-                <p className="text-white/50 text-xs mt-1">ou 29,99 € / an (économise 17%)</p>
+                <p className="text-3xl font-black mt-2">2,99 €<span className="text-base font-medium text-white/80"> / mois</span></p>
+                <p className="text-white/80 text-xs mt-1">ou 29,99 € / an (économise 17%)</p>
               </div>
               <ul className="space-y-3">
                 {premium.map((item) => (
                   <li key={item.text} className="flex items-center gap-3 text-sm">
-                    <Check size={16} className={item.highlight ? "text-[#a78bfa] shrink-0" : "text-white/50 shrink-0"} />
+                    <Check size={16} className={item.highlight ? "text-[#a78bfa] shrink-0" : "text-white/80 shrink-0"} />
                     <span className={item.highlight ? "text-white font-medium" : "text-white/70"}>{item.text}</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-8 bg-white/10 border border-white/20 rounded-xl p-4 text-center">
                 <p className="text-sm text-white/80 mb-1">Disponible dans l&apos;application</p>
-                <p className="text-xs text-white/50">Profil → Jovial+ → Commencer l&apos;essai gratuit</p>
+                <p className="text-xs text-white/80">Profil → Jovial+ → Commencer l&apos;essai gratuit</p>
               </div>
             </div>
           </div>

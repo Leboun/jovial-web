@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function ConfidentialitePage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
+    <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Politique de confidentialité</h1>
       <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 4 décembre 2026</p>
 
@@ -409,6 +409,6 @@ export default function ConfidentialitePage() {
           l&apos;application). La date de dernière mise à jour figure en tête de la présente politique.
         </p>
       </section>
-    </main>
+    </div>
   );
 }

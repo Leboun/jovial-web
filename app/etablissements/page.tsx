@@ -185,6 +185,8 @@ export default function EtablissementsPage() {
 
         <div className="max-w-6xl mx-auto relative flex flex-col lg:flex-row items-center gap-10 xl:gap-14">
           <div className="w-full lg:flex-1 text-center lg:text-left">
+            {/* Audit du site, lot 5 (C23) : Jovi aussi sur mobile, en petit. */}
+            <div className="lg:hidden mb-3"><JoviHero width={120} /></div>
             <div className="inline-flex items-center gap-2 bg-white/15 text-white/90 text-xs font-semibold px-3 py-1.5 rounded-full mb-4 border border-white/20">
               🏪 Pour les établissements
             </div>
@@ -297,7 +299,7 @@ export default function EtablissementsPage() {
           </p>
 
           <EligibilityCheck />
-          <p className="text-gray-400 text-sm mt-5">
+          <p className="text-[#6B6152] text-sm mt-5">
             Toujours un doute ? <a href="#contact" className="text-[#2B4E93] font-semibold hover:underline">Écris-nous</a>, on te répond rapidement.
           </p>
         </div>
@@ -492,7 +494,7 @@ export default function EtablissementsPage() {
       </section>
 
       {/* Tarifs */}
-      <section className="py-20 px-6 bg-[#FFF3DE]">
+      <section id="tarifs" className="py-20 px-6 bg-[#FFF3DE] scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
@@ -540,12 +542,12 @@ export default function EtablissementsPage() {
                 )}
                 <div className="mb-6">
                   <p className="font-bold text-lg text-[#242D41]">{plan.name}</p>
-                  <p className="text-gray-400 text-xs font-semibold uppercase tracking-wider mt-0.5">{plan.tagline}</p>
+                  <p className="text-[#6B6152] text-xs font-semibold uppercase tracking-wider mt-0.5">{plan.tagline}</p>
                   <div className="flex items-end gap-1 mt-3">
                     <p className="text-4xl font-black text-[#242D41]">{plan.price}</p>
-                    <p className="text-gray-400 text-sm mb-1 whitespace-nowrap">{plan.period}</p>
+                    <p className="text-[#6B6152] text-sm mb-1 whitespace-nowrap">{plan.period}</p>
                   </div>
-                  <p className="text-gray-400 text-xs mt-0.5">{plan.monthly}</p>
+                  <p className="text-[#6B6152] text-xs mt-0.5">{plan.monthly}</p>
                   {plan.saving && (
                     <span className="inline-block mt-1 text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
                       {plan.saving}
@@ -559,9 +561,9 @@ export default function EtablissementsPage() {
                     <li key={f} className="flex items-start gap-3 text-sm">
                       <Check
                         size={15}
-                        className={`shrink-0 mt-0.5 ${i === 0 ? "text-gray-400" : "text-green-500"}`}
+                        className={`shrink-0 mt-0.5 ${i === 0 ? "text-[#6B6152]" : "text-green-500"}`}
                       />
-                      <span className={`${i === 0 ? "text-gray-400" : "text-gray-700"}`}>
+                      <span className={`${i === 0 ? "text-[#6B6152]" : "text-gray-700"}`}>
                         {f}
                       </span>
                     </li>
