@@ -53,13 +53,13 @@ const path = [
   },
   {
     when: "2022",
-    title: "Chargé de partenariats du Festival Interceltique de Lorient",
-    desc: "Convaincre des entreprises de soutenir un grand festival, et construire avec elles des partenariats sur la durée.",
+    title: "Chargé de partenariats au Festival Interceltique de Lorient",
+    desc: "Dans les coulisses d'un grand festival : trouver de nouveaux partenaires, négocier avec eux des contrats sur une ou plusieurs années, puis faire vivre ces partenariats pendant l'événement. J'y ai appris à construire des relations qui durent.",
   },
   {
     when: "2023",
-    title: "Chargé de partenariats d'une ONG de protection des océans",
-    desc: "Trouver des entreprises et des mécènes prêts à financer la protection des océans.",
+    title: "Chargé de partenariats grands comptes chez The SeaCleaners",
+    desc: "Pour cette ONG de protection des océans, je m'occupais des grands comptes : convaincre des entreprises de s'engager à nos côtés, puis les accompagner et les fidéliser dans la durée.",
   },
   {
     when: "Aujourd'hui",
@@ -116,13 +116,13 @@ export default function AProposPage() {
           </h2>
           <div className="space-y-5 text-lg text-gray-700 leading-relaxed">
             <p>
-              J&apos;ai vécu un peu partout : des petits villages aux villes moyennes, jusqu&apos;à Paris. Et partout, j&apos;ai fait le même constat : il se passe plein de choses près de chez nous, mais on passe souvent à côté.
+              J&apos;adore découvrir de nouveaux lieux, rencontrer de nouvelles personnes et passer du bon temps. J&apos;ai vécu un peu partout : des petits villages aux villes moyennes, jusqu&apos;à Paris. Et partout, j&apos;ai fait le même constat : il se passe plein de choses près de chez nous, mais on passe souvent à côté.
             </p>
             <p className="text-2xl font-black text-[#2B4E93] leading-snug">
               Le problème, ce n&apos;est pas qu&apos;« il n&apos;y a rien à faire ». C&apos;est qu&apos;on ne le sait pas.
             </p>
             <p>
-              Jovial est né de là. D&apos;un côté, aider les commerçants, les associations et tous ceux qui font vivre un lieu à se faire connaître, et à développer leur activité. De l&apos;autre, permettre à chacun de trouver en un coup d&apos;œil quoi faire autour de soi, et de réserver au même endroit.
+              Il manquait une appli pour ça : un seul endroit où trouver ce qui se passe autour de soi, et en profiter. Jovial est né de là. D&apos;un côté, aider les commerçants, les associations et tous ceux qui font vivre un lieu à se faire connaître, et à développer leur activité. De l&apos;autre, permettre à chacun de trouver en un coup d&apos;œil quoi faire autour de soi, et de réserver au même endroit.
             </p>
           </div>
         </div>

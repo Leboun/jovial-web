@@ -599,7 +599,7 @@ export default function EtablissementsPage() {
             </span>
             <h2 className="text-3xl sm:text-4xl font-black mb-4 text-[#242D41] leading-tight">Une personne, pas une multinationale</h2>
             <p className="text-gray-700 text-lg leading-relaxed mb-4">
-              « Je m&apos;appelle Esteban. J&apos;ai toujours baigné dans le milieu associatif, puis j&apos;ai travaillé dans les partenariats, pour un grand festival et pour une ONG. Partout, j&apos;ai fait le même constat : il se passe plein de choses près de chez nous, mais on passe à côté. J&apos;ai créé Jovial pour que les lieux, les commerces et les associations soient enfin vus par ceux qui cherchent quoi faire. »
+              « Je m&apos;appelle Esteban. J&apos;adore découvrir de nouveaux lieux, rencontrer du monde et passer du bon temps. J&apos;ai toujours baigné dans le milieu associatif, puis j&apos;ai travaillé dans les partenariats, au Festival Interceltique de Lorient et chez The SeaCleaners. Partout, le même constat : il se passe plein de choses près de chez nous, mais on passe à côté. Il manquait une appli pour ça : j&apos;ai créé Jovial pour que les lieux, les commerces et les associations soient enfin vus par ceux qui cherchent quoi faire. »
             </p>
             <p className="text-gray-600 mb-5">
               Pour les premiers lieux, je m&apos;engage à configurer ta fiche avec toi si tu le souhaites, et à répondre moi-même à tes messages.
