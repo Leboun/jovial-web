@@ -32,6 +32,11 @@ const path = [
     desc: "J'ai toujours baigné dans le milieu associatif de mon village. J'y ai vu à quel point une association ou un commerce fait vivre un endroit.",
   },
   {
+    when: "Pendant mes études",
+    title: "Trésorier et président d'une association étudiante",
+    desc: "Gérer un budget, porter des projets, embarquer des bénévoles : j'ai appris de l'intérieur ce que demande la vie d'une association.",
+  },
+  {
     when: "2015",
     title: "Cornouailles anglaise",
     desc: "J'ai travaillé en Cornouailles, en Angleterre.",
@@ -47,9 +52,14 @@ const path = [
     desc: "Diplômé de l'IAE d'Orléans.",
   },
   {
-    when: "Avant Jovial",
-    title: "Les partenariats, au service de projets qui me passionnent",
-    desc: "Chargé de partenariats du Festival Interceltique de Lorient et d'une ONG de protection des océans : convaincre des entreprises de soutenir un festival, des mécènes de financer la protection des océans. J'y ai appris à construire des partenariats sur la durée.",
+    when: "2022",
+    title: "Chargé de partenariats du Festival Interceltique de Lorient",
+    desc: "Convaincre des entreprises de soutenir un grand festival, et construire avec elles des partenariats sur la durée.",
+  },
+  {
+    when: "2023",
+    title: "Chargé de partenariats d'une ONG de protection des océans",
+    desc: "Trouver des entreprises et des mécènes prêts à financer la protection des océans.",
   },
   {
     when: "Aujourd'hui",
