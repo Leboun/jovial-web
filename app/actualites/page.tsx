@@ -2,13 +2,16 @@
 import Link from "next/link";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import ProspectForm from "@/components/ProspectForm";
-import { articles } from "@/lib/articles";
+import { articles, homeArticles } from "@/lib/articles";
+
+// Audit du site, lot 8 : l'ordre (articles d'actualité d'abord) est recalculé chaque jour.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
   itunes: { appId: "6779774685" },
-  title: "Découvrir — Jovial",
-  description: "Événements à venir, lieux d'activités, scènes locales — près de chez toi.",
+  title: "Le mag Jovial — idées de sorties et bonnes adresses",
+  description: "Idées de sorties, bonnes adresses et événements près de chez toi, par l'équipe Jovial.",
 };
 
 const categories = [
@@ -20,8 +23,10 @@ const categories = [
 ];
 
 export default function MagazinePage() {
-  const featured = articles[0];
-  const rest = articles.slice(1);
+  // Audit du site, lot 8 : plus d'événement passé à la une ; ceux qui restent d'actualité d'abord.
+  const ordered = homeArticles(articles.length);
+  const featured = ordered[0];
+  const rest = ordered.slice(1);
 
   return (
     <>
@@ -30,12 +35,12 @@ export default function MagazinePage() {
         <div className="max-w-5xl mx-auto">
           <span className="inline-flex items-center gap-2 text-orange-deep text-xs font-bold uppercase tracking-[0.2em] mb-4">
             <span className="w-6 h-px bg-[#EF6731]" />
-            Découvrir
+            Le mag Jovial
             <span className="w-6 h-px bg-[#EF6731]" />
           </span>
-          <h1 className="text-4xl sm:text-5xl font-black mt-2 mb-4 jovial-grad-text leading-tight uppercase">CE QUI SE PASSE <span className="text-[#EF6731]">PRÈS DE CHEZ TOI.</span></h1>
+          <h1 className="text-4xl sm:text-5xl font-black mt-2 mb-4 jovial-grad-text leading-tight uppercase">IDÉES DE SORTIES <span className="text-[#EF6731]">ET BONNES ADRESSES.</span></h1>
           <p className="text-gray-600 text-lg max-w-2xl leading-relaxed">
-            Événements à venir, lieux d'activités, scènes locales — près de chez toi.
+            Où sortir, quoi faire, les lieux qui valent le détour : nos guides pour profiter de ce qui se passe près de chez toi.
           </p>
         </div>
       </section>

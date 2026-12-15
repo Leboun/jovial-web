@@ -2,10 +2,13 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Calendar, Clock, ArrowLeft, MapPin } from "lucide-react";
-import { articles, getArticle, toIsoDate } from "@/lib/articles";
+import { articles, getArticle, toIsoDate, isPastEvent } from "@/lib/articles";
 import { APP_STORE_URL, PLAY_STORE_URL, APP_COMING_SOON } from "@/lib/appLinks";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Audit du site, lot 8 : bandeau « événement passé » recalculé chaque jour.
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -223,6 +226,12 @@ export default async function ArticlePage({ params }: Props) {
             )}
           </div>
 
+          {isPastEvent(article) && (
+            <p className="mb-5 rounded-xl bg-[#FFE8BF] text-[#242D41] px-4 py-3 text-sm leading-relaxed">
+              <strong>Article du {article.date}.</strong> Cet événement est passé : les adresses, horaires et programmes ont pu changer.{" "}
+              <Link href="/actualites" className="underline font-semibold">Voir les articles récents</Link>
+            </p>
+          )}
           <h1 className="text-4xl md:text-5xl font-bold leading-tight text-[#242D41] mb-6">
             {article.title}
           </h1>

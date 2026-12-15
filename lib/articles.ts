@@ -978,6 +978,11 @@ Et pour ne rien manquer des meilleures adresses, soirées et animations pendant 
   },
 ];
 
+/** Audit du site, lot 8 : article lié à un événement déjà passé (bandeau « Article de … »). */
+export function isPastEvent(a: Article, now: Date = new Date()): boolean {
+  return !!a.eventEnd && a.eventEnd < now.toISOString().slice(0, 10);
+}
+
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
