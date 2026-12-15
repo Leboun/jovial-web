@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <main className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 11 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 15 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -258,6 +258,53 @@ export default function CguPage() {
           violation des présentes CGU : faux établissement, comptes multiples, code diffusé de manière
           trompeuse… Jovial peut modifier ou arrêter le programme de parrainage pour l&apos;avenir. Les
           parrainages déjà validés restent acquis.
+        </p>
+      </section>
+
+      <section className="space-y-3 mb-8">
+        <h2 className="text-xl font-bold">Article 9 ter — Codes promotionnels</h2>
+        <p className="text-gray-700 leading-relaxed">
+          Jovial peut diffuser, de temps en temps, des codes promotionnels (par exemple sur ses réseaux
+          sociaux, chez un établissement partenaire ou à l&apos;occasion d&apos;un jeu). Saisi dans
+          l&apos;application, à la rubrique « Crédit Jovial », un code donne un crédit Jovial promotionnel
+          aux conditions suivantes :
+        </p>
+        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+          <li>
+            il faut un compte Jovial dont l&apos;adresse e-mail est confirmée ; un même code ne peut être
+            utilisé qu&apos;une fois par compte, et par une seule personne ;
+          </li>
+          <li>
+            chaque code a un nombre d&apos;utilisations limité et une date limite de saisie : au-delà, il
+            ne donne plus rien ;
+          </li>
+          <li>
+            le crédit obtenu ne s&apos;utilise que chez le ou les établissements indiqués dans
+            l&apos;application, pour régler des billets, des réservations d&apos;activités ou des bons
+            plans achetés dans l&apos;application ;
+          </li>
+          <li>
+            il est valable jusqu&apos;à la date de fin indiquée dans l&apos;application ; passé cette date,
+            la part non utilisée est perdue ;
+          </li>
+          <li>
+            le titulaire, le gérant et les membres de l&apos;équipe d&apos;un établissement ne peuvent pas
+            utiliser un code valable chez cet établissement.
+          </li>
+        </ul>
+        <p className="text-gray-700 leading-relaxed">
+          Le crédit promotionnel est offert gratuitement par Jovial : il n&apos;est ni remboursable, ni
+          convertible en argent, ni cessible, et il ne peut pas être utilisé sur place, dans
+          l&apos;établissement. L&apos;établissement perçoit le prix habituel, Jovial lui versant la part
+          payée avec le crédit. Pour le reste, les règles du crédit Jovial de l&apos;article 9 bis
+          s&apos;appliquent (paiement du reste par carte, choix à chaque achat, restitution en cas
+          d&apos;annulation ou de remboursement).
+        </p>
+        <p className="text-gray-700 leading-relaxed">
+          Jovial peut arrêter un code à tout moment pour l&apos;avenir. Il peut refuser ou annuler un
+          crédit promotionnel obtenu par fraude ou en violation des présentes CGU (comptes multiples, code
+          détourné ou diffusé de manière trompeuse…). En dehors de ces cas, le crédit obtenu reste
+          utilisable jusqu&apos;à sa date de fin.
         </p>
       </section>
 
