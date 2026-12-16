@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 15 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 16 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -285,7 +285,8 @@ export default function CguPage() {
           </li>
           <li>
             selon le code, le crédit obtenu s&apos;utilise chez tous les établissements partenaires qui
-            vendent dans l&apos;application, ou seulement chez le ou les établissements indiqués dans
+            vendent dans l&apos;application, chez tous sauf le ou les établissements exclus indiqués dans
+            l&apos;application, ou seulement chez le ou les établissements indiqués dans
             l&apos;application, pour régler des billets, des réservations d&apos;activités ou des bons
             plans achetés dans l&apos;application ;
           </li>
