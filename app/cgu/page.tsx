@@ -249,7 +249,8 @@ export default function CguPage() {
           <strong>Crédit Jovial.</strong> Le crédit est offert gratuitement par Jovial ; il ne peut être ni
           acheté, ni rechargé. Il s&apos;utilise uniquement pour régler une partie du prix de billets, de réservations
           d&apos;activités ou de bons plans achetés dans l&apos;application, auprès de tout établissement partenaire, à l&apos;exception de
-          l&apos;établissement parrainé. Il ne peut pas être utilisé sur place, dans l&apos;établissement. Le crédit
+          l&apos;établissement parrainé et de tout établissement dont le parrain est le titulaire, le gérant ou un
+          membre de l&apos;équipe. Il ne peut pas être utilisé sur place, dans l&apos;établissement. Le crédit
           peut régler la totalité du prix lorsqu&apos;il suffit ; sinon, le reste est payé par carte, pour au
           moins 0,50 euro et au moins le montant de la commission de Jovial. L&apos;Utilisateur choisit à
           chaque achat d&apos;utiliser ou non son crédit. Le crédit est valable douze mois à compter de son attribution ; la date
