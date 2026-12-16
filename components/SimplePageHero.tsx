@@ -1,7 +1,7 @@
 import JoviHero from "@/components/JoviHero";
 
 // Audit du site, lot 8 (15/12/2026) : haut de page commun aux pages simples (Tarifs, Billetterie,
-// Sécurité). Fond bleu = Jovi inversé (règle de la charte), en petit sur mobile.
+// Confiance). Fond bleu = Jovi inversé (règle de la charte), en petit sur mobile.
 export default function SimplePageHero({ badge, title, accent, intro }: { badge: string; title: string; accent?: string; intro: React.ReactNode }) {
   return (
     <section className="relative jovial-block text-white pt-40 pb-16 px-6 overflow-hidden">

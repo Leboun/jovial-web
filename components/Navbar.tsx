@@ -18,7 +18,7 @@ const PUBLIC_LINKS = [
   { href: "/#concept", label: "L'appli" },
   { href: "/actualites", label: "Le mag" },
   ...(PREMIUM_ENABLED ? [{ href: "/premium", label: "Jovial+" }] : []),
-  { href: "/securite", label: "Sécurité" },
+  // 16/12/2026 : « Sécurité » retiré du menu (le mot fait peur) ; la page « Confiance » est dans le pied de page.
 ];
 
 const PRO_LINKS = [

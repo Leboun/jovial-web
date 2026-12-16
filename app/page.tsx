@@ -2,6 +2,7 @@
 import FlipCard from "@/components/FlipCard";
 import HeroTagline from "@/components/HeroTagline";
 import LoopingVideos from "@/components/LoopingVideos";
+import PhoneMockup from "@/components/PhoneMockup";
 import ScrollingBanner from "@/components/ScrollingBanner";
 import Link from "next/link";
 import { MapPin, Clock, CreditCard, QrCode, Ticket, Users } from "lucide-react";
@@ -21,33 +22,6 @@ export const metadata: Metadata = {
   openGraph: { title: HOME_TITLE, description: HOME_DESCRIPTION, url: "https://www.getjovial.fr", siteName: "Jovial", locale: "fr_FR", type: "website" },
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION },
 };
-
-/** Mockup iPhone — SVG frame sur screenshot (aucun clip CSS sur l'image) */
-function PhoneMockup({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div style={{ position: "relative", width: "100%" }}>
-      {/* Screenshot — coins arrondis juste sous le châssis (rayon écran 42/368×822 du SVG),
-          sinon les coins carrés dépassent du cadre arrondi */}
-      <div style={{
-        position: "absolute",
-        top: "1.3%",
-        left: "2.8%",
-        right: "2.8%",
-        bottom: "1.3%",
-        borderRadius: "12% / 5.5%",
-        backgroundImage: `url(${src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "top center",
-      }} />
-      {/* SVG frame par-dessus — masque les coins, ajoute le châssis */}
-      <img
-        src="/iphone-frame.svg"
-        alt={alt}
-        style={{ width: "100%", display: "block", position: "relative", zIndex: 2 }}
-      />
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (

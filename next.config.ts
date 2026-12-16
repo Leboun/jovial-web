@@ -49,6 +49,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
+  // 16/12/2026 : la page « Sécurité et confiance » s'appelle désormais « Confiance ».
+  async redirects() {
+    return [{ source: "/securite", destination: "/confiance", permanent: true }];
+  },
 };
 
 export default nextConfig;

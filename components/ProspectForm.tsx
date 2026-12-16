@@ -105,7 +105,7 @@ export default function ProspectForm({ variant = "venue" }: { variant?: "venue" 
         </div>
         <div>
           <label className={label} htmlFor="pf-city">Ville *</label>
-          <input id="pf-city" name="city" required minLength={2} maxLength={80} placeholder="Saint-Brieuc, Rennes…" className={input + bad("city")} />
+          <input id="pf-city" name="city" required minLength={2} maxLength={80} placeholder="Lyon, Nantes, Lille…" className={input + bad("city")} />
         </div>
       </div>
 

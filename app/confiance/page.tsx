@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SimplePageHero from "@/components/SimplePageHero";
 
-// Audit du site, lot 8 (15/12/2026) : page Sécurité et confiance, pour les particuliers comme pour
-// les pros. Rien de promis qui ne soit vérifié (code de l'appli, CGU/CGV, règles validées par Esteban).
-const TITLE = "Sécurité et confiance — Jovial";
+// Audit du site, lot 8 (15/12/2026) : page de confiance, pour les particuliers comme pour les pros.
+// Rien de promis qui ne soit vérifié (code de l'appli, CGU/CGV, règles validées par Esteban).
+// 16/12/2026 : « Sécurité » (mot qui fait peur) devient « Confiance », lien en pied de page seulement ;
+// l'ancienne adresse /securite redirige ici (next.config.ts).
+const TITLE = "Confiance — Jovial";
 const DESCRIPTION =
   "Paiements par Stripe, billets nominatifs, lieux inscrits par eux-mêmes, données personnelles protégées, médiateur de la consommation : comment Jovial protège ses utilisateurs et les lieux.";
 
@@ -13,8 +15,8 @@ export const metadata: Metadata = {
   // Audit du site, lot 8 (C34) : bannière Safari « Ouvrir / Télécharger Jovial » sur iPhone.
   itunes: { appId: "6779774685" },
   description: DESCRIPTION,
-  alternates: { canonical: "/securite" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.getjovial.fr/securite", siteName: "Jovial", locale: "fr_FR", type: "website" },
+  alternates: { canonical: "/confiance" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "https://www.getjovial.fr/confiance", siteName: "Jovial", locale: "fr_FR", type: "website" },
 };
 
 const items = [
@@ -30,7 +32,7 @@ const items = [
   },
   {
     icon: "🎟️",
-    title: "Des billets protégés",
+    title: "Des billets à ton nom",
     desc: "Chaque billet porte un nom et un QR unique, contrôlé une fois à l'entrée. La revente sans l'accord de l'organisateur est interdite (art. 313-6-2 du Code pénal).",
   },
   {
@@ -50,11 +52,11 @@ const items = [
   },
 ];
 
-export default function SecuritePage() {
+export default function ConfiancePage() {
   return (
     <>
       <SimplePageHero
-        badge="🛡️ Sécurité et confiance"
+        badge="🤝 Confiance"
         title="Sortir l'esprit"
         accent="tranquille."
         intro={<p>Comment Jovial protège ceux qui achètent un billet, et ceux qui le vendent.</p>}
