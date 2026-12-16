@@ -90,7 +90,7 @@ export default function AProposPage() {
               Il manquait une appli pour ça : un seul endroit où trouver ce qui se passe autour de soi, et en profiter. Jovial est né de là. D&apos;un côté, aider les commerçants, les associations et tous ceux qui font vivre un lieu à se faire connaître, et à développer leur activité. De l&apos;autre, permettre à chacun de trouver en un coup d&apos;œil quoi faire autour de soi, et de réserver au même endroit.
             </p>
             <p>
-              Avant Jovial, j&apos;ai monté des partenariats pour le Festival Interceltique de Lorient, puis pour l&apos;ONG The SeaCleaners. J&apos;ai aussi occupé des rôles clés dans les conseils d&apos;administration de plusieurs associations. Les événements et les associations, je les connais de l&apos;intérieur.
+              Avant Jovial, j&apos;ai monté des partenariats pour le Festival Interceltique de Lorient, puis pour l&apos;ONG The&nbsp;SeaCleaners. J&apos;ai aussi occupé des rôles clés dans les conseils d&apos;administration de plusieurs associations. Les événements et les associations, je les connais de l&apos;intérieur.
             </p>
           </div>
         </div>
