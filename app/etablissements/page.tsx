@@ -33,8 +33,9 @@ export const metadata: Metadata = {
 
 const SIGNUP_HREF = "https://pro.getjovial.fr/establishment/offers";
 
-// Lien LinkedIn du fondateur : le bouton n'apparaît que lorsqu'il est renseigné.
-const FOUNDER_LINKEDIN_URL = "";
+// Lien LinkedIn du fondateur (donné par Esteban le 16/12/2026) : le lien n'apparaît que s'il est renseigné.
+// Si Esteban personnalise l'adresse de son profil, l'ancienne cesse de marcher : la changer ici.
+const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/esteban-vialette-%F0%9F%8C%80-150a32109/";
 
 // L'offre de lancement, dans l'ordre où elle se vit (règles : mémoire « offre fondateur », CGV du 03/12/2026).
 const launchSteps = [
