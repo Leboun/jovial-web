@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ProspectForm from "@/components/ProspectForm";
-import { DEMO_BOOKING_URL } from "@/lib/appLinks";
+import { DEMO_BOOKING_URL, FOUNDER_LINKEDIN_URL } from "@/lib/appLinks";
 import StickyDemoBar from "@/components/StickyDemoBar";
 import JoviHero from "@/components/JoviHero";
 import LoopingVideos from "@/components/LoopingVideos";
@@ -32,10 +32,6 @@ export const metadata: Metadata = {
 };
 
 const SIGNUP_HREF = "https://pro.getjovial.fr/establishment/offers";
-
-// Lien LinkedIn du fondateur (donné par Esteban le 16/12/2026) : le lien n'apparaît que s'il est renseigné.
-// Si Esteban personnalise l'adresse de son profil, l'ancienne cesse de marcher : la changer ici.
-const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/esteban-vialette-%F0%9F%8C%80-150a32109/";
 
 // L'offre de lancement, dans l'ordre où elle se vit (règles : mémoire « offre fondateur », CGV du 03/12/2026).
 const launchSteps = [
@@ -409,7 +405,7 @@ export default function EtablissementsPage() {
 
       {/* 8. Démo, faite par le fondateur : sa photo (recadrée, visage centré), son nom et sa fonction ici,
           plutôt qu'une section à part (aucune des pages pro comparées le 16/12 ne présente son fondateur ;
-          son histoire complète est sur /a-propos). */}
+          pourquoi il a créé Jovial : /a-propos ; son parcours : LinkedIn, lien dans lib/appLinks.ts). */}
       <section id="contact" className="py-20 px-6 bg-[#2B4E93] text-white scroll-mt-24">
         <div className="max-w-5xl mx-auto">
           <div className="flex flex-col md:flex-row items-center gap-8 mb-12 text-center md:text-left">
@@ -430,7 +426,7 @@ export default function EtablissementsPage() {
               </p>
               <p className="mt-4 text-white/75">
                 <strong className="text-white">Esteban Vialette</strong>, fondateur de Jovial ·{" "}
-                <Link href="/a-propos" className="font-semibold text-white underline underline-offset-4 hover:text-[#FFE8BF]">Mon parcours</Link>
+                <Link href="/a-propos" className="font-semibold text-white underline underline-offset-4 hover:text-[#FFE8BF]">Pourquoi je l&apos;ai créé</Link>
                 {FOUNDER_LINKEDIN_URL && (
                   <>
                     {" "}·{" "}

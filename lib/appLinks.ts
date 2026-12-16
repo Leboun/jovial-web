@@ -16,3 +16,7 @@ export const DOWNLOAD_HREF = "/#telecharger";
 // Démo Jovial Pro (30 min) — lien Cal.com. ⚠️ À remplir quand Cal.com est prêt
 // (ex. "https://cal.com/jovial-pro/demo") : la page « Merci » affichera alors le bouton de réservation.
 export const DEMO_BOOKING_URL = "https://cal.com/jovial-pro/demo";
+
+// Profil LinkedIn d'Esteban (donné le 16/12/2026), affiché sur /etablissements et /a-propos.
+// S'il personnalise l'adresse de son profil, l'ancienne risque de ne plus marcher : la changer ici.
+export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/esteban-vialette-%F0%9F%8C%80-150a32109/";
