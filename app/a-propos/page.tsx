@@ -10,8 +10,8 @@ import { FOUNDER_LINKEDIN_URL } from "@/lib/appLinks";
 // 16/12/2026 : frise « Mon parcours » retirée à la demande d'Esteban (« ça fait pas pro ») ; son parcours
 // détaillé est sur LinkedIn. Aucune information inutile, et aucune promesse qu'il ne pourrait pas tenir
 // pour tous les lieux (configurer leur fiche, aller les voir sur place).
-// Une seule phrase sur son expérience, validée par Esteban le 16/12/2026 : il préfère « des rôles clés dans
-// des conseils d'administration d'associations » à « président d'une association étudiante ».
+// Une seule phrase sur son expérience, validée par Esteban le 16/12/2026 : « des rôles clés dans plusieurs
+// associations ». Ni « conseils d'administration » (trop pompeux pour lui), ni « président d'une association étudiante ».
 const TITLE = "Qui est derrière Jovial ? — Esteban Vialette, fondateur";
 const DESCRIPTION =
   "Esteban Vialette a créé Jovial pour aider les lieux, les commerces et les associations à se faire connaître de ceux qui cherchent quoi faire près de chez eux.";
@@ -90,7 +90,7 @@ export default function AProposPage() {
               Il manquait une appli pour ça : un seul endroit où trouver ce qui se passe autour de soi, et en profiter. Jovial est né de là. D&apos;un côté, aider les commerçants, les associations et tous ceux qui font vivre un lieu à se faire connaître, et à développer leur activité. De l&apos;autre, permettre à chacun de trouver en un coup d&apos;œil quoi faire autour de soi, et de réserver au même endroit.
             </p>
             <p>
-              Avant Jovial, j&apos;ai monté des partenariats pour le Festival Interceltique de Lorient, puis pour l&apos;ONG The&nbsp;SeaCleaners. J&apos;ai aussi occupé des rôles clés dans les conseils d&apos;administration de plusieurs associations. Les événements et les associations, je les connais de l&apos;intérieur.
+              Avant Jovial, j&apos;ai monté des partenariats pour le Festival Interceltique de Lorient, puis pour l&apos;ONG The&nbsp;SeaCleaners. J&apos;ai aussi occupé des rôles clés dans plusieurs associations. Les événements et les associations, je les connais de l&apos;intérieur.
             </p>
           </div>
         </div>
