@@ -332,8 +332,11 @@ export default function CguPage() {
           réclamation relative à un événement doit être adressée en priorité.
         </p>
         <p className="text-gray-700 leading-relaxed">
-          <strong>Annulations répétées.</strong> Pour un même événement, un compte peut annuler au
-          maximum 2 fois sa commande. Des achats suivis d&apos;annulations en série, qui bloquent des
+          <strong>Annulations répétées.</strong> Pour un même événement, un compte peut annuler des
+          billets payants au maximum 3 fois ; une annulation qui porte sur plusieurs billets en une
+          seule fois compte pour une. Les billets gratuits n&apos;entrent pas dans ce calcul, et
+          l&apos;annulation de tous les billets restants reste toujours possible dans le délai fixé par
+          l&apos;Organisateur. Des achats suivis d&apos;annulations en série, qui bloquent des
           places au détriment des autres participants, constituent un usage abusif du Service. En cas
           d&apos;abus, Jovial adresse d&apos;abord un avertissement ; en cas de récidive, Jovial peut
           suspendre ou supprimer le compte, conformément à l&apos;article 8. Un Organisateur peut par

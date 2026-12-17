@@ -255,8 +255,11 @@ export default function CgvPage() {
           environ 0,27 € de frais ; pour un billet de 20 €, environ 0,55 €.
         </p>
         <p className="text-gray-700 leading-relaxed">
-          <strong>Annulations répétées.</strong> Pour un même événement, un acheteur peut annuler au
-          maximum 2 fois sa commande. L&apos;organisateur peut bloquer l&apos;accès à sa propre
+          <strong>Annulations répétées.</strong> Pour un même événement, un acheteur peut annuler des
+          billets payants au maximum 3 fois ; une annulation qui porte sur plusieurs billets en une
+          seule fois compte pour une. Les billets gratuits n&apos;entrent pas dans ce calcul, et
+          l&apos;annulation de tous les billets restants reste toujours possible dans le délai de
+          remboursement choisi par l&apos;organisateur. L&apos;organisateur peut bloquer l&apos;accès à sa propre
           billetterie à un acheteur ayant annulé au moins 2 commandes chez lui ; ce blocage est motivé,
           enregistré, réversible, ne concerne que les ventes de cet organisateur et ne peut reposer sur
           aucun motif discriminatoire. Les achats suivis d&apos;annulations en série constituent un
