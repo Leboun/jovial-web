@@ -204,6 +204,12 @@ export default function ConfidentialitePage() {
           nom, votre selfie ni votre légende. Le lieu peut la garder plus longtemps en tête de sa fiche :
           vous en êtes prévenu et vous pouvez la retirer à tout moment.
         </p>
+        <p className="text-gray-700 leading-relaxed">
+          Quand au moins deux personnes sont dans un lieu (« J&apos;y suis », QR scanné sur place ou billet
+          contrôlé à l&apos;entrée), la carte y brille davantage pendant 6 heures, sans dire qui est là. Nous
+          comptons les vues des photos d&apos;ambiance pour remercier leur auteur, sans jamais lui dire qui les
+          a vues ; ce relevé est effacé sous trois jours.
+        </p>
         <h3 className="text-base font-semibold pt-1">Qui voit vos photos de pellicule</h3>
         <p className="text-gray-700 leading-relaxed">
           Les personnes qui participent à la pellicule, une fois qu&apos;elle est développée. Dans un club, tout
