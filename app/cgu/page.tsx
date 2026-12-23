@@ -9,7 +9,7 @@ export default function CguPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Conditions générales d&apos;utilisation</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 16 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 23 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Objet</h2>
@@ -39,7 +39,7 @@ export default function CguPage() {
         <ul className="list-disc pl-5 text-gray-700 leading-relaxed space-y-1">
           <li><strong>Utilisateur :</strong> toute personne qui accède au Service ou y crée un compte.</li>
           <li><strong>Compte :</strong> l&apos;espace personnel créé pour accéder aux fonctionnalités.</li>
-          <li><strong>Contenu :</strong> toute information publiée par un Utilisateur (message, photo, avis, réaction, sondage, publication…).</li>
+          <li><strong>Contenu :</strong> toute information publiée par un Utilisateur (message, photo, vidéo, avis, réaction, sondage, publication…).</li>
           <li><strong>Organisateur :</strong> un établissement, une association, une collectivité ou tout partenaire proposant un lieu, un événement, une activité, une réservation ou une billetterie via le Service.</li>
           <li><strong>Jovial+ :</strong> l&apos;offre d&apos;abonnement payant donnant accès à des fonctionnalités additionnelles.</li>
         </ul>
@@ -145,6 +145,12 @@ export default function CguPage() {
           contenus offensants et peut retirer tout Contenu contraire aux CGU ou à la loi, sans préavis.
         </p>
         <p className="text-gray-700 leading-relaxed">
+          <strong>Photos et vidéos d&apos;autres personnes.</strong> Avant de publier une photo ou une vidéo où
+          l&apos;on reconnaît ou entend quelqu&apos;un, demandez-lui son accord. Toute personne concernée peut
+          demander le retrait d&apos;un Contenu en écrivant à{" "}
+          <a className="text-[#2B4E93] underline" href="mailto:hello@getjovial.fr">hello@getjovial.fr</a>.
+        </p>
+        <p className="text-gray-700 leading-relaxed">
           <strong>Licence.</strong> Vous restez propriétaire de vos Contenus. En publiant un Contenu, vous
           concédez à Jovial une licence non exclusive et gratuite permettant de l&apos;héberger, de le
           reproduire et de l&apos;afficher dans le Service, uniquement auprès des personnes autorisées par vos
@@ -154,7 +160,7 @@ export default function CguPage() {
         </p>
         <p className="text-gray-700 leading-relaxed">
           <strong>Aucune utilisation promotionnelle sans votre accord.</strong> Jovial n&apos;utilise jamais
-          vos Contenus (photos, publications, nom ou avatar) pour sa communication ou sa publicité,
+          vos Contenus (photos, vidéos, publications, nom ou avatar) pour sa communication ou sa publicité,
           notamment sur son site ou ses réseaux sociaux, sans vous avoir demandé votre accord préalable et
           exprès pour le Contenu concerné. Vous pouvez retirer cet accord à tout moment en écrivant à{" "}
           <a className="text-[#2B4E93] underline" href="mailto:hello@getjovial.fr">hello@getjovial.fr</a>.

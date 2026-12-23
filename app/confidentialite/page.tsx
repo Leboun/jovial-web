@@ -9,7 +9,7 @@ export default function ConfidentialitePage() {
   return (
     <div className="max-w-3xl mx-auto px-6 pb-20 text-[#242D41]" style={{ paddingTop: "11.5rem" }}>
       <h1 className="text-3xl md:text-4xl font-black mb-2">Politique de confidentialité</h1>
-      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 4 décembre 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Dernière mise à jour : 23 décembre 2026</p>
 
       <section className="space-y-3 mb-8">
         <h2 className="text-xl font-bold">Article 1 — Qui est responsable de vos données</h2>
@@ -91,7 +91,11 @@ export default function ConfidentialitePage() {
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4"><strong>Contenus</strong></td>
-                <td className="py-2">Messages, réactions, avis, photos et autres contenus publiés. Facultatif.</td>
+                <td className="py-2">Messages, réactions, avis, photos, courtes vidéos avec le son et autres contenus publiés. Facultatif.</td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4"><strong>Appareil photo et micro</strong></td>
+                <td className="py-2">Utilisés seulement quand vous prenez une photo, filmez une vidéo ou scannez un QR code dans l&apos;application. Le son n&apos;est enregistré que pendant que vous filmez. Facultatif, soumis à votre autorisation et révocable à tout moment dans les réglages du téléphone.</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4"><strong>Données techniques</strong></td>
@@ -133,6 +137,10 @@ export default function ConfidentialitePage() {
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Fonctionnalités : carte, recherche, réservation, billetterie, adhésion, messagerie, fonctionnalités sociales</td>
                 <td className="py-2">Exécution du contrat (art. 6.1.b)</td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4">Photos et courtes vidéos prises dans l&apos;application</td>
+                <td className="py-2">Exécution du contrat (art. 6.1.b) ; l&apos;accès à l&apos;appareil photo et au micro demande votre autorisation</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Paiements et facturation</td>
@@ -187,6 +195,22 @@ export default function ConfidentialitePage() {
           lorsque cela est nécessaire à une fonctionnalité que vous utilisez (par exemple, l&apos;achat
           d&apos;un billet transmet à l&apos;organisateur les informations nécessaires), et aux
           autorités lorsque la loi l&apos;exige.
+        </p>
+        <h3 className="text-base font-semibold pt-1">Qui voit vos « J&apos;y suis »</h3>
+        <p className="text-gray-700 leading-relaxed">
+          Vos amis sur Jovial, c&apos;est-à-dire les personnes que vous suivez et qui vous suivent. Si vous
+          choisissez de l&apos;ajouter à l&apos;ambiance du lieu, la photo ou la vidéo du lieu, avec le son et
+          le texte posé dessus, est aussi visible de tous sur la fiche du lieu pendant 6 heures, sans votre
+          nom, votre selfie ni votre légende. Le lieu peut la garder plus longtemps en tête de sa fiche :
+          vous en êtes prévenu et vous pouvez la retirer à tout moment.
+        </p>
+        <h3 className="text-base font-semibold pt-1">Qui voit vos photos de pellicule</h3>
+        <p className="text-gray-700 leading-relaxed">
+          Les personnes qui participent à la pellicule, une fois qu&apos;elle est développée. Dans un club, tout
+          membre peut participer, et les responsables du club voient les photos pour pouvoir en retirer.
+          Chaque participant peut aussi montrer jusqu&apos;à trois photos de la pellicule sur son profil ;
+          dans un club, seulement les siennes. Une fois la pellicule développée, vous pouvez retirer vos
+          photos à tout moment.
         </p>
         <h3 className="text-base font-semibold pt-1">Prestataires techniques utilisés en production</h3>
         <div className="overflow-x-auto">
@@ -299,6 +323,10 @@ export default function ConfidentialitePage() {
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Contenus publiés et messages</td>
                 <td className="py-2">Jusqu&apos;à suppression, fermeture du compte ou besoins de modération, sécurité ou preuve.</td>
+              </tr>
+              <tr className="border-b border-[#EAD2A6]">
+                <td className="py-2 pr-4">Photos et vidéos « J&apos;y suis »</td>
+                <td className="py-2">24 heures dans le fil de vos amis, puis sur votre profil jusqu&apos;à ce que vous les supprimiez. 6 heures dans l&apos;ambiance d&apos;un lieu, sauf si le lieu la garde en tête de sa fiche.</td>
               </tr>
               <tr className="border-b border-[#EAD2A6]">
                 <td className="py-2 pr-4">Données de localisation</td>
