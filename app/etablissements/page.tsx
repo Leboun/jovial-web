@@ -182,7 +182,7 @@ export default function EtablissementsPage() {
             </div>
             <p className="mt-6 inline-flex items-center gap-2 text-white font-semibold">
               <Check size={18} className="text-[#8FD9CF] shrink-0" aria-hidden="true" />
-              Gratuit et sans engagement jusqu&apos;au 30 juin 2027
+              Sans engagement jusqu&apos;au 30 juin 2027
             </p>
             <div>
               <a href="https://pro.getjovial.fr/establishment/login" className="inline-block mt-3 text-white/70 text-sm font-semibold underline underline-offset-4 hover:text-white">
@@ -199,10 +199,10 @@ export default function EtablissementsPage() {
             <div className="relative z-10 drop-shadow-2xl">
               <PhoneMockup src="/mockup-carte-2026-11.jpg" alt="L'appli Jovial : un lieu sur la carte, avec sa fiche et son prochain événement" />
             </div>
-            <div className="absolute z-20 -left-10 sm:-left-16 top-24 rotate-[-8deg]" aria-hidden="true">
-              <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-[#EF6731] border-[3px] border-[#242D41] shadow-[5px_5px_0_#242D41] flex flex-col items-center justify-center text-center text-[#242D41]">
-                <span className="font-display text-6xl sm:text-7xl leading-none">0 €</span>
-                <span className="text-[11px] sm:text-xs font-black uppercase leading-tight mt-1">jusqu&apos;au<br />30 juin 2027</span>
+            <div className="absolute z-20 -left-10 sm:-left-16 top-24 rotate-[-8deg]">
+              <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-[#EF6731] border-[3px] border-[#242D41] shadow-[5px_5px_0_#242D41] flex flex-col items-center justify-center text-center text-[#242D41]">
+                <span className="font-display text-[40px] sm:text-[49px] leading-none">Gratuit</span>
+                <span className="text-xs sm:text-sm font-black uppercase leading-tight mt-1">jusqu&apos;au<br />30 juin 2027</span>
               </div>
             </div>
             <figcaption className="mt-5 text-center text-white/75 text-sm">
